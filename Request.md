@@ -77,3 +77,26 @@ The integer validation ensures that only valid integer values are accepted. Any 
 $id = $request->registerParam('myid')->setInteger()->get(0);
 ```
 
+## Examples
+
+### Comma-separated list of known values
+
+This is a handy way of passing multiple values, comma-separated in a single parameter. Only the allowed values will be kept during the validation.
+
+```php
+// Assuming the parameter has this value:
+$_REQUEST['myvalues'] = 'bar,othervalue,foo';
+
+$values = $this->request->registerParam('myvalues')
+->addCommaSeparatedFilter() // split the values by commas
+->setValuesList(array('foo', 'bar')) // only these values are allowed
+->get();
+```
+This will return an array with only the allowed parameters:
+
+```
+array(
+    'bar',
+    'foo'
+)
+```
