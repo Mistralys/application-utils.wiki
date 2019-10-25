@@ -42,7 +42,7 @@ $int = $request->getParam('myparam', 0);
 If you only need to access a parameter once, you can use this shorter syntax:
 
 ```php
-$int = $request->registerParam('myyparam')->setInteger()->get(0);
+$int = $request->registerParam('myparam')->setInteger()->get(0);
 ```
 
 ## Filtering parameters
@@ -58,7 +58,7 @@ $param = $request->registerParam('foo')->addFilterTrim()->get('');
 Filters can be chained: they are applied in the order they are added to the parameter.
 
 ```php
-// this will trim spaces leftover after stripping tags.
+// this will trim spaces left over after stripping tags.
 $param = $request->registerParam('foo')
 ->addStripTagsFilter()
 ->addFilterTrim()
@@ -66,4 +66,14 @@ $param = $request->registerParam('foo')
 ```
 
 ## Validation types
+
+### Integer
+
+The integer validation ensures that only valid integer values are accepted. Any other values are simply ignored.
+
+**Note**: By default, the `get` method will return `NULL`. Specify a default value to avoid type conflicts.
+
+```php
+$id = $request->registerParam('myid')->setInteger()->get(0);
+```
 
