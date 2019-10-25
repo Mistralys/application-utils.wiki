@@ -3,5 +3,5 @@
 Documentation for the available helper classes:
 
 * ConvertHelper
-* FileHelper 
+* [FileHelper](https://github.com/Mistralys/application-utils/wiki/FileHelper)
 * [Request](https://github.com/Mistralys/application-utils/wiki/Request)
