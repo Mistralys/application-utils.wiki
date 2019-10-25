@@ -4,4 +4,4 @@ Documentation for the available helper classes:
 
 * ConvertHelper
 * FileHelper 
-* Request
+* [Request](https://github.com/Mistralys/application-utils/wiki/Request)
