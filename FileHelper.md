@@ -9,6 +9,7 @@ No configuration needed: the FileHelper is a static class, so all its methods ca
 ## File related methods
 
 * **copyFile**: Copies a file
+* **countFileLines**: Count the amount of lines in a file
 * **deleteFile**: Deletes a file
 * **detectMimeType**: Detects a file's Mime type by its extension
 * **detectUTF8Bom**: Detects the type of UT8 Byte Order Mark used in a file, if any
@@ -17,6 +18,7 @@ No configuration needed: the FileHelper is a static class, so all its methods ca
 * **findPHPFiles**: Searches for PHP files by criteria
 * **getExtension**: Gets a file extension from a path or directory iterator
 * **getFilename**: Gets the file name with extension from a path or directory iterator
+* **getFileLine**: Fetch a specific line from a file by number
 * **getModifiedDate**: Gets a DateTime instance of the target's modified date
 * **isPHPFile**: Whether the target path is a PHP file
 * **parseCSVFile**: Opens a CSV file and returns the values of all lines in an array
