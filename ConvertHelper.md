@@ -15,8 +15,11 @@ The ConvertHelper class is entirely static. It does not require any configuratio
 - **string2hash**: Converts a string to a hash string (MD5).
 - **string2shortHash**: Converts a string to a shorter hash (CRC32).
 - **string2utf8**: Converts any string to valid UTF-8.
+- **stripControlCharacters**: Strips all invisible control characters from a string.
+- **stripUTFBom**: Strips a UTF Byte Order Mark from a string, if any.
 - **tabs2spaces**: Converts all tabs to spaces in a string.
-- **text_cut**: Cuts a string at the specified length.-
+- **text_cut**: Cuts a string at the specified length.
+- **transliterate**: Converts a string to a machine readable ASCII string.
 - **wordwrap**: Word wraps a string to a specific line length.
 
 ### Array conversion methods
@@ -59,5 +62,5 @@ The ConvertHelper class is entirely static. It does not require any configuratio
 
 - **callback2string**: Converts a callable value to a human readable string.
 - **bytes2string**: Converts bytes to a human readable value.
-- **exception2info**: Alias for `throwableInfo`.
+- **exception2info**: Alias for `throwable2Info()`.
 - **throwable2info**: Converts a throwable object to a class with a handy API to retrieve info about it.
