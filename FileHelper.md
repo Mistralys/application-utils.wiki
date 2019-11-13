@@ -52,6 +52,7 @@ No configuration needed: the FileHelper is a static class, so all its methods ca
 
 * **createCSVParser**: Creates an instance of the parseCSV class
 * **createFileFinder**: Creates an instance of the file finder utility class
+* **findPHPClasses**: Detects PHP class declarations in the target file, and returns information on them
 * **getKnownUnicodeEncodings**: Retrieves a list of unicode encoding names, e.g. "UTF-8"
 * **getUTFBoms**: Retrieves all known UTF Byte Order Mark character sequences
 * **isValidUnicodeEncoding**: Checks whether an encoding name is valid
