@@ -6,8 +6,10 @@ The ConvertHelper class is entirely static. It does not require any configuratio
 
 ## Methods overview
 
-### String conversion methods
+### String related methods
 
+- **explodeTrim**: Explodes a string, trims the entries, and removes empty entries.
+- **findString**: Slightly different strstr or stristr, which returns the matched strings.
 - **string2array**: Splits a string into a characters array, unicode safe.
 - **string2attributeJS**: Escapes a string to be inserted into a JavaScript statement in an HTML tag.
 - **string2bool**: Converts a boolean string representation to a boolean value (yes/no/true/false...).
