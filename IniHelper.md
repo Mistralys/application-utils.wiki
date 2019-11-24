@@ -141,4 +141,7 @@ bar='   foo   '
 
 ### Section names
 
-The naming of section names is entirely free, including PHP keywords. The only restriction is that they are trimmed: whitespace is automatically removed.
+The naming of section names is entirely free, including PHP keywords. There are only two restrictions:
+
+* They cannot contain dots, as they are used in variable paths.
+* Any whitespace around the name is automatically trimmed.
