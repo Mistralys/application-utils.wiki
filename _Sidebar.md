@@ -1,1 +1,0 @@
-[Saving changes](https://github.com/Mistralys/application-utils/wiki/IniHelper#saving-changes)
