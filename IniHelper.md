@@ -1,0 +1,93 @@
+Helper class for reading, modifying and writing INI files, with some features that the native PHP implementation does not offer.
+
+## Features
+
+* Preserve the original ini file formatting, including comments
+* Supports duplicate key names (like the extensions list in php.ini)
+* Easily change and add values
+
+## Creating a helper instance
+
+There are three factory methods:
+
+```php
+// open an existing ini file
+$ini = IniHelper::createFromFile('/path/to/file');
+```
+
+```php
+// use an existing INI string
+$content = "variable=value";
+$ini = IniHelper::createFromString($content);
+```
+
+```php
+// Start with an empty INI helper
+$ini = IniHelper::createNew();
+```
+
+## Reading values
+
+The simplest way is to fetch an array of all values:
+
+```php
+$values = $ini->toArray();
+```
+
+## Setting values
+
+### Single values
+
+Setting or overwriting an existing variable:
+
+```php
+$ini->setValue('varname', 'newvalue');
+```
+
+A variable in a section:
+
+```php
+$ini->setValue('sectionname.varname', 'newvalue');
+```
+
+Note that if the section does not exist, it is automatically added.
+
+### Multiple values
+
+When using an array of values as parameter, the variable is automatically converted to duplicate keys:
+
+```php
+$ini->setValue('multiple', array('foo', 'bar', 'foobar'));
+```
+INI output:
+
+```
+multiple=foo
+multiple=bar
+multiple=foobar
+```
+
+### Adding values to duplicate keys
+
+The `addValue` method can be used to append values to a variable, while keeping the existing values:
+
+INI content:
+```
+foo=bar
+foo=foobar
+``` 
+
+```php
+$ini->addValue('foo', 'barfoo');
+```
+
+INI output:
+
+```
+foo=bar
+foo=foobar
+foo=barfoo
+```
+
+
+
