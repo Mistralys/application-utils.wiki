@@ -35,6 +35,15 @@ The simplest way is to fetch an array of all values:
 $values = $ini->toArray();
 ```
 
+Or to fetch the values of a specific section:
+
+```php
+if($ini->sectionExists('sectionname')) 
+{
+    $values = $ini->getSection('sectionname')->toArray();
+}
+```
+
 ## Setting values
 
 ### Single values
@@ -68,6 +77,8 @@ multiple=bar
 multiple=foobar
 ```
 
+NOTE: If a variable with multiple values already exists, it is overwritten, and only the specified values are kept.
+
 ### Adding values to duplicate keys
 
 The `addValue` method can be used to append values to a variable, while keeping the existing values:
@@ -89,6 +100,7 @@ foo=bar
 foo=foobar
 foo=barfoo
 ```
+
 
 
 
