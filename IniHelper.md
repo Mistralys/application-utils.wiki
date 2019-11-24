@@ -56,10 +56,10 @@ Setting or overwriting an existing variable:
 $ini->setValue('varname', 'newvalue');
 ```
 
-A variable in a section:
+A variable in a section can be set with the path notation using `/` as separator after the section name:
 
 ```php
-$ini->setValue('sectionname.varname', 'newvalue');
+$ini->setValue('sectionname/varname', 'newvalue');
 ```
 
 Note that if the section does not exist, it is automatically added.
@@ -143,5 +143,5 @@ bar='   foo   '
 
 The naming of section names is entirely free, including PHP keywords. There are only two restrictions:
 
-* They cannot contain dots, as they are used in variable paths.
+* They cannot contain slashes, as these are used in variable paths.
 * Any whitespace around the name is automatically trimmed.
