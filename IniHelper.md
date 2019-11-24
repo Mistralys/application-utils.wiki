@@ -106,10 +106,12 @@ foo=barfoo
 Changes can be saved either to a file to to a string:
 
 ```php
+// save to a file, creating it as necessary
 $ini->saveToFile('/path/to/file.ini');
 ```
 
 ```php
+// get the INI file contents as string
 $content = $ini->saveToString();
 ```
 
