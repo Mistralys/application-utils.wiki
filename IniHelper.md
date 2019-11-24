@@ -77,7 +77,7 @@ multiple=bar
 multiple=foobar
 ```
 
-NOTE: If a variable with multiple values already exists, it is overwritten, and only the specified values are kept.
+NOTE: If a variable with multiple values already exists, it is overwritten, and only the specified values are kept. In the same way, setting a multiple values variable to a single value deletes all existing values, effectively converting it to a single value variable.
 
 ### Adding values to duplicate keys
 
@@ -101,6 +101,23 @@ foo=foobar
 foo=barfoo
 ```
 
+## Saving changes
 
+Changes can be saved either to a file to to a string:
 
+```php
+$ini->saveToFile('/path/to/file.ini');
+```
 
+```php
+$content = $ini->saveToString();
+```
+
+It is also possible to get the INI string for a single section:
+
+```php
+if($ini->sectionExists('sectionname')) 
+{
+    $content = $ini->getSection('sectionname')->toString();
+}
+```
