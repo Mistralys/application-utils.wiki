@@ -125,3 +125,20 @@ if($ini->sectionExists('sectionname'))
     $content = $ini->getSection('sectionname')->toString();
 }
 ```
+
+## INI formatting
+
+### Values quote style
+
+Values can be quoted, but do not have to be. The only time you must use quotes is if you wish to preserve whitespace.
+
+Quote style can be either single quotes or double quotes. Example:
+
+```
+foo="   bar   "
+bar='   foo   '
+```
+
+### Section names
+
+The naming of section names is entirely free, including PHP keywords. The only restriction is that they are trimmed: whitespace is automatically removed.
