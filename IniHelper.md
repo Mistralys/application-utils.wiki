@@ -5,6 +5,8 @@ Helper class for reading, modifying and writing INI files, with some features th
 * When saving, preserve the original ini file formatting (including comments)
 * Duplicate key names support (like the extensions list in php.ini)
 * Easily change and add values
+* Preserve original line ending style
+* Support for single and double quote styles for values
 
 ## Creating a helper instance
 
