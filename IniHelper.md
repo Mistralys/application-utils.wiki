@@ -2,8 +2,8 @@ Helper class for reading, modifying and writing INI files, with some features th
 
 ## Features
 
-* Preserve the original ini file formatting, including comments
-* Supports duplicate key names (like the extensions list in php.ini)
+* When saving, preserve the original ini file formatting (including comments)
+* Duplicate key names support (like the extensions list in php.ini)
 * Easily change and add values
 
 ## Creating a helper instance
@@ -12,12 +12,13 @@ There are three factory methods:
 
 ```php
 // open an existing ini file
-$ini = IniHelper::createFromFile('/path/to/file');
+$ini = IniHelper::createFromFile('/path/to/file.ini');
 ```
 
 ```php
-// use an existing INI string
 $content = "variable=value";
+
+// use an existing INI string
 $ini = IniHelper::createFromString($content);
 ```
 
