@@ -1,6 +1,9 @@
-# URLInfo: parsing URLs 
+This class is meant to replace PHP's native `parse_url` function. It still uses this function internally, but fixes a number of issues that are hard to catch, and offers an object oriented way to access the information.
 
-This is meant to replace PHP's native `parse_url` function. It still uses this function internally, but fixes a number of issues that are hard to catch, and offers an object oriented way to access the information.
+## Fixes of PHP's parse_url behavior
+
+* **Unicode bug:** depending on the selected locale, unicode characters in an URL can be replaced by underscores when using parse_url. The class circumvents the issue by temporarily selecting a locale that supports unicode.
+* **Dots in parameter names:** the class supports using dots in parameter names, as compared to using `parse_str` to parse the query string, which is not compatible with dots in parameter names.
 
 ## Basic usage
 
