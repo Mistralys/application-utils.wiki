@@ -14,11 +14,12 @@ use function AppUtils\parseURL;
 $info = parseURL('http://www.foo.com');
 ```
 
-You can then use this as an array, as a handy drop-in replacement of the original `parse_url` array:
+You can then use this as an array, as a handy drop-in replacement of the original `parse_url` array, with the added benefit of not having to check if the target key exists.
 
 ```php
 $host = $info['host'];
 ```
+NOTE: The port number will have a value of `-1` if no port has been specified in the URL.
 
 However, using the URLInfo methods opens up a lot more possibilities.
 
