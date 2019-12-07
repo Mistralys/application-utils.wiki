@@ -7,7 +7,7 @@ This class is meant to replace PHP's native `parse_url` function. It still uses 
 
 ## Basic usage
 
-To parse an URL, you can use the global function **parseURL**. 
+To parse an URL, you can use the global function `parseURL`. 
 
 ```php
 // import the function to be able to call it without the prefix
@@ -24,5 +24,7 @@ $host = $info['host'];
 ```
 NOTE: The port number will have a value of `-1` if no port has been specified in the URL.
 
-However, using the URLInfo methods opens up a lot more possibilities.
+## Utility methods
+
+The URLInfo methods open up a lot more possibilities beyond accessing it as an array as shown above.
 
