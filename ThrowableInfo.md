@@ -64,8 +64,8 @@ Example for saving the error data to a file:
 // create the data package
 $data = parseThrowable($exception)->serialize();
 
-// save the data
-file_put_contents('error.json', json_encode($data));
+// save the data to a file
+FileHelper::saveAsJSON($data, 'error.json');
 ```
 
 And restoring it later to review the data:
