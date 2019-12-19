@@ -6,3 +6,4 @@ Documentation for the available helper classes:
 * [FileHelper](https://github.com/Mistralys/application-utils/wiki/FileHelper)
 * [IniHelper](https://github.com/Mistralys/application-utils/wiki/IniHelper)
 * [Request](https://github.com/Mistralys/application-utils/wiki/Request)
+* [ThrowableInfo](https://github.com/Mistralys/application-utils/wiki/ThrowableInfo)
