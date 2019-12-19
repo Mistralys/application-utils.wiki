@@ -1,6 +1,41 @@
 This class is handy for debugging and keeping track of exceptions: it offers an easy, object oriented interface to access information on an exception. It features an improved trace, and the possibility to serialize the information for storage.
 
-# Basic usage
+# Method overview
+
+## Throwable info class
+
+* **countCalls**: the amount of calls in the stack trace
+* **getCalls**: retrieves all call instances in the stack trace
+* **getCode**: the error code 
+* **getContext**: run context identifier: command line or web?
+* **getDate**: the date and approximate time the error occurred
+* **getMessage**: the error message text
+* **getPrevious**: if available, returns an info instance for the previous error
+* **getReferer**: URL of the page in which the error occurred 
+* **hasCode**: whether the error specified an error code 
+* **hasPrevious**: whether the error had a previous error specified
+* **isCommandLine**: whether PHP was running from the command line
+* **isWebRequest**: whether PHP was running from a webserver
+* **serialize**: serialize the information to an array
+* **toString**: get a text only stack trace
+
+## Stack trace call class
+
+* **argumentsToString**: convert all arguments to a text only string
+* **getArguments**: retrieve all arguments, as VariableInfo instances
+* **getClass**: the name of the class that was called, if any
+* **getFileName**: the path to the file of the call, if any
+* **getFileRelative**: relative path to the file (according to the folder depth option)
+* **getFunction**: the name of the function that was called, if any
+* **getLine**: the line number of the error
+* **getPosition**: 1-based index of the call in the stack
+* **getType**: identifier of the type of call (function call, method call?)
+* **hasArguments**: whether the call had any arguments
+* **hasClass**: whether this was a class method call
+* **hasFunction**: whether this was a function call
+* **toString**: get a text only string representation of the call
+
+# Basic usage examples
 
 ## Use statements
 
