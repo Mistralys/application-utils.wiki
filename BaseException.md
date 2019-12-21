@@ -2,14 +2,14 @@ This class extends the built-in Exception class, and offers a number of enhancem
 
 ## Utility methods
 
-* display: Sends the exception's human readable details as a string to the browser.
-* getDetails: Retrieves the additional developer-specific info, if available.
-* getInfo: Converts the exception to a [ThrowableInfo](https://github.com/Mistralys/application-utils/wiki/ThrowableInfo) instance.
+* **display**: Sends the exception's human readable details as a string to the browser.
+* **getDetails**: Retrieves the additional developer-specific info, if available.
+* **getInfo**: Converts the exception to a [ThrowableInfo](https://github.com/Mistralys/application-utils/wiki/ThrowableInfo) instance.
 
 ## Static methods
 
-* createInfo: Converts any exception to a ThrowableInfo instance. Also see the parseThrowable global function.
-* dumpTraceAsString: Prints a stack trace at the time the method is called, in text only format.
-* dumpTraceAsHTML: Prints a stack trace at the time the method is called, in HTML format.
+* **createInfo**: Converts any exception to a ThrowableInfo instance. Also see the parseThrowable global function.
+* **dumpTraceAsString**: Prints a stack trace at the time the method is called, in text only format.
+* **dumpTraceAsHTML**: Prints a stack trace at the time the method is called, in HTML format.
 
 
