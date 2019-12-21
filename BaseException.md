@@ -12,4 +12,28 @@ This class extends the built-in Exception class, and offers a number of enhancem
 * **dumpTraceAsString**: Prints a stack trace at the time the method is called, in text only format.
 * **dumpTraceAsHTML**: Prints a stack trace at the time the method is called, in HTML format.
 
+## Usage
 
+You can simply throw a BaseException, but it is recommended to create a class that extends it in your application. This way your exception class can inherit yopur application's namespace (if any), and is easier to differentiate.
+
+File template:
+
+```php
+<?php
+/**
+ * File containing the MyException class.
+ * @see MyException
+ */
+
+declare(strict_types=1);
+
+namespace MyNamespace;
+
+/**
+ * Exception class for (Application Name) errors.
+ */
+class MyException extends \AppUtils\BaseException
+{
+}
+
+```
