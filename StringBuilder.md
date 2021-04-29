@@ -51,11 +51,22 @@ To add a `<p>` tag instead, specify some content:
 ```php
 echo sb()->para('Some text here');
 ```
+Output:
+
+```html
+<p>Some text here</p>
+```
 
 ## Adding a link tag
 
 ```php
 echo sb()->link('AppUtils', 'https://github.com/Mistralys/application-utils');
+```
+
+Output:
+
+```html
+<a href="https://github.com/Mistralys/application-utils" target="_blank">AppUtils</a>
 ```
 
 Opening the link in a new tab/window:
@@ -64,10 +75,71 @@ Opening the link in a new tab/window:
 echo sb()->link('AppUtils', 'https://github.com/Mistralys/application-utils', true);
 ```
 
+Output:
+
+```html
+<a href="https://github.com/Mistralys/application-utils" target="_blank">AppUtils</a>
+```
+
 ## Adding translated text
 
 ```php
 echo sb()->t('This text will be translated.');
+```
+
+Output (if german translation is available):
+
+```html
+Dieser Text wird übersetzt werden.
+```
+
+## Add an unordered list
+
+```php
+echo sb()->ul(array(
+    'Item One',
+    'Item Two'
+));
+```
+
+Output:
+
+```html
+<ul>
+  <li>Item One</li>
+  <li>Item Two</li>
+</ul>
+```
+
+## Add an ordered list
+
+```php
+echo sb()->ol(array(
+    'Item One',
+    'Item Two',
+    'Item Three'
+));
+```
+
+Output:
+
+```html
+<ol>
+  <li>Item One</li>
+  <li>Item Two</li>
+</ol>
+```
+
+## Add double-quoted text
+
+```php
+echo sb()->quote('Quoted text');
+```
+
+Output:
+
+```html
+"Quoted text"
 ```
 
 [Application Localization]: https://github.com/Mistralys/application-localization
