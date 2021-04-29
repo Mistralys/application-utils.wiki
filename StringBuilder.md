@@ -12,12 +12,23 @@ echo sb()
   ->add('Second sentence.')
   ->add('And a last one.');
 ```
+Output:
+
+```html
+First sentence. Second sentence. And a last one.
+```
 
 ## Adding text via `sprintf` 
 
 ```php
 echo sb()
   ->sf('Text with a %1$s.', 'placeholder');
+```
+
+Output:
+
+```html
+Text with a placeholder.
 ```
 
 ## Adding bold text
@@ -29,13 +40,32 @@ echo sb()->bold('This is bold text.');
 ## Add a linebreak character
 
 ```php
-echo sb()->eol();
+echo sb()
+  ->add('First sentence.')
+  ->eol()
+  ->add('Second sentence.');
+```
+
+Output:
+
+```html
+First sentence.
+Second sentence.
 ```
 
 ## Add a `<br>` tag
 
 ```php
-echo sb()->nl();
+echo sb()
+  ->add('First sentence.')
+  ->nl()
+  ->add('Second sentence.');
+```
+
+Output:
+
+```html
+First sentence.<br> Second sentence.
 ```
 
 ## Add a paragraph
@@ -43,7 +73,16 @@ echo sb()->nl();
 Default is to add two `<br>` tags:
 
 ```php
-echo sb()->para();
+echo sb()
+  ->add('First sentence.')
+  ->para()
+  ->add('Second sentence.');
+```
+
+Output:
+
+```html
+First sentence.<br><br> Second sentence.
 ```
 
 To add a `<p>` tag instead, specify some content:
