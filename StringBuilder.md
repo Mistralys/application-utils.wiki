@@ -105,7 +105,7 @@ echo sb()->link('AppUtils', 'https://github.com/Mistralys/application-utils');
 Output:
 
 ```html
-<a href="https://github.com/Mistralys/application-utils" target="_blank">AppUtils</a>
+<a href="https://github.com/Mistralys/application-utils">AppUtils</a>
 ```
 
 Opening the link in a new tab/window:
@@ -178,7 +178,108 @@ echo sb()->quote('Quoted text');
 Output:
 
 ```html
-"Quoted text"
+&quot;Quoted text&quot;
 ```
+
+## Add inline code
+
+```php
+echo sb()->code('Monospaced text');
+```
+
+Output:
+
+```html
+<code>Monospaced text</code>
+```
+
+## Add a preformatted text block
+
+```php
+echo sb()->pre('Preformatted text');
+```
+
+Output:
+
+```html
+<pre>Preformatted text</pre>
+```
+
+## Add a `<span>` tag with CSS classes
+
+```php
+echo sb()->spanned('Some text', 'muted');
+```
+
+Output:
+
+```html
+<span class="muted">Some text</span>
+```
+
+## Add the current time
+
+```php
+echo sb()->time();
+```
+
+Output:
+
+```html
+14:32:11
+```
+
+## Add a canned translatable text
+
+These are canned texts that are often used in applications, and which support translation.
+
+### Note
+
+```php
+echo sb()->note();
+```
+
+Output:
+
+```html
+Note:
+```
+
+Also available in bold text:
+
+```php
+echo sb()->noteBold();
+```
+
+Output:
+
+```html
+<strong>Note:</strong>
+```
+
+### Hint
+
+```php
+echo sb()->hint();
+```
+
+Output:
+
+```html
+Hint:
+```
+
+Also available in bold text:
+
+```php
+echo sb()->hintBold();
+```
+
+Output:
+
+```html
+<strong>Hint:</strong>
+```
+
 
 [Application Localization]: https://github.com/Mistralys/application-localization
