@@ -1,5 +1,3 @@
-# The file finder
-
 For a more flexible way to search for files than the `FileFinder::findFiles()` method, you can use the file finder class.
 
 Simply create an instance of it with the existing factory method:
@@ -47,5 +45,30 @@ use AppUtils;
 $files = FileHelper::createFileFinder('/path/to/folder')
   ->makeRecursive()
   ->setPathmodeRelative()
+  ->getAll();
+```
+
+### Fetching file names without extension
+
+This will fetch only the file names of all files in the folder.
+
+```php
+use AppUtils;
+
+$files = FileHelper::createFileFinder('/path/to/folder')
+  ->stripExtensions() // remove extensions
+  ->setPathmodeStrip() // remove the path
+  ->getAll();
+```
+
+### Exclude files by their extension
+
+This will fetch all files from the folder, excluding PDF files.
+
+```php
+use AppUtils;
+
+$files = FileHelper::createFileFinder('/path/to/folder')
+  ->excludeExtension('pdf')
   ->getAll();
 ```
