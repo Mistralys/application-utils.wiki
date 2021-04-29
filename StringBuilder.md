@@ -59,8 +59,7 @@ Output:
 ## Adding text via `sprintf` 
 
 ```php
-echo sb()
-  ->sf('Text with a %1$s.', 'placeholder');
+echo sb()->sf('Text with a %1$s.', 'placeholder');
 ```
 
 Output:
