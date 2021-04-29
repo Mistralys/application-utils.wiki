@@ -1,4 +1,4 @@
-The classable trait and matching interface can be used to add HTML element class related methods like `addClass()`, `addClasses()` and the like.
+The optionable trait and matching interface are a handy tie-in to make any class support options. It provides methods like `setOption()`, `getOption()` and the like.
 
 Trait: `Traits_Optionable`  
 Interface: `Interface_Optionable`
