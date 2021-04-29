@@ -37,6 +37,8 @@ class ExampleClass implements Interface_Optionable
 
 **Type flavored getters**
 
+These methods guarantee the variable type that is returned.
+
 - `getArrayOption()`
 - `getBoolOption()`
 - `getIntOption()`
