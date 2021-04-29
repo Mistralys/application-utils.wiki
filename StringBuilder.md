@@ -24,6 +24,38 @@ Output:
 First sentence. Second sentence. And a last one.
 ```
 
+## Adding a bit of text without space
+
+```php
+echo sb()
+  ->add('Foo')
+  ->nospace('bar');
+```
+
+Output:
+
+```html
+Foobar
+```
+
+## Adding a bit of HTML code
+
+```php
+echo sb()
+  ->html('<strong>')
+  ->nospace('Text')
+  ->html('</strong>');
+```
+
+Output:
+
+```html
+<strong>Text</strong>
+```
+
+> Note the `nospace('Text')`, to avoid adding a space
+  before the text.
+
 ## Adding text via `sprintf` 
 
 ```php
