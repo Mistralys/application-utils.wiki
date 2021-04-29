@@ -2,6 +2,12 @@ The string builder is used to easily concatenate strings in an object oriented w
 
 The basic principle is that every bit of text is automatically prepended with a space (except the first), to avoid having to add them manually. Each method returns the same `StringBuilder` instance, allowing them to be chained.
 
+# Adding custom methods
+
+All methods are documented to return `$this`, so extending the class is IDE friendly.
+
+For type checks, use the interface `StringBuilder_Interface`, which will match both the original class and all extending classes.
+
 # Examples
 
 ## Adding bits of text
