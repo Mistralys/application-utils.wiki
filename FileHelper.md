@@ -56,15 +56,3 @@ No configuration needed: the FileHelper is a static class, so all its methods ca
 * **getKnownUnicodeEncodings**: Retrieves a list of unicode encoding names, e.g. "UTF-8"
 * **getUTFBoms**: Retrieves all known UTF Byte Order Mark character sequences
 * **isValidUnicodeEncoding**: Checks whether an encoding name is valid
-
-# The file finder
-
-For a more flexible way to search for files than the `findFiles` method, you can use the file finder class.
-
-Simply create an instance of it with the existing factory method:
-
-```php
-$finder = FileHelper::createFileFinder('/path/to/target/folder');
-```
-
-The rest of the configuration is easy to do with the file finder's methods, provided your development IDE provides function insight.
