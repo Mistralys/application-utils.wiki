@@ -83,15 +83,12 @@ Output:
 https://mistralys.eu?foo=bar
 ```
 
-This feature is taken into account when highlighting URLs: excluded parameters can either be left out (default behavior), or included but specially highlighted as ignored. An optional explanation text can be added as tooltip.
+This feature is taken into account when highlighting URLs: excluded parameters can either be left out (default behavior), or included but specially highlighted as ignored. An optional explanation text can be added, which will be used as tooltip for the parameter.
 
 ```php
-$info = parseURL('https://mistralys.eu?foo=bar&bar=foo');
-$info->excludeParam('bar', 'This parameter is not needed anymore.');
-
-// enable highlighting excluded params
-$info->setHighlightExcluded(true);
-
-echo $info->getHighlighted();
+echo parseURL('https://mistralys.eu?foo=bar&bar=foo')
+  ->excludeParam('bar', 'This parameter is not needed anymore.');
+  ->setHighlightExcluded(true) // enable highlighting excluded params
+  ->getHighlighted();
 ```
 
