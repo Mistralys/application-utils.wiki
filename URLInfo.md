@@ -102,6 +102,8 @@ echo parseURL('https://mistralys.eu?foo=bar&bar=foo')
 Query parameters can easily be added, removed or overwritten:
 
 ```php
+use function AppUtils\parseURL;
+
 echo parseURL('https://mistralys.eu?foo=bar&message=Hello')
   ->removeParam('foo')
   ->setParam('bar', 'foo') // Add the param
