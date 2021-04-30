@@ -23,7 +23,7 @@ You can then use this as an array, as a handy drop-in replacement of the origina
 ```php
 $host = $info['host'];
 ```
-NOTE: The port number will have a value of `-1` if no port has been specified in the URL.
+> NOTE: The port number will have a value of `-1` if no port has been specified in the URL.
 
 ## Utility methods
 
@@ -37,3 +37,61 @@ Beyond the getters for all URL parts (for ex. `getHost`, `getPath`...), some ext
 * **getHash**: Get a unique hash for the URL
 * **getHighlighted**: Get a syntax highlighted version of the URL
 * **getParams**: Get an associative array of query parameters in the URL
+
+## Normalizing URLs
+
+The `getNormalized()` method returns a sanitized version of the URL. Normalizing does the following things:
+
+- Strip out white space where there should be none, including newlines.
+- Correctly URL encode parameters as needed.
+- Order query parameters alphabetically.
+
+This guarantees that two URLs that have the same query parameters, but in a different order, can be easily recognized as being the same, like this:
+
+```php
+$urlA = parseURL('https://mistralys.eu?foo=bar&bar=foo');
+$urlB = parseURL('https://mistralys.eu?bar=foo&foo=bar');
+
+if($urlA->getNormalized() === $urlB->getNormalized()) {
+  echo 'They are the same.';
+}
+```
+
+## Detecting the type
+
+For common URL schemes, some utility methods are available beyond checking the `scheme` key:
+
+- `isPhone()` - Phone number link `tel:+12345678`
+- `isAnchor()` - Fragment link `#jump`
+- `isEmail()` - Mailto link `mailto:name@address.domain` (with or without `mailto:` scheme)
+- `isURL()` - Regular `https` or `http` link
+
+## Parameter exclusion
+
+It is possible to add query parameter names that should be ignored when normalizing the URL: they will simply be left out.
+
+```php
+$info = parseURL('https://mistralys.eu?foo=bar&bar=foo');
+$info->excludeParam('bar');
+
+echo $info->getNormalized();
+```
+
+Output:
+
+```html
+https://mistralys.eu?foo=bar
+```
+
+This feature is taken into account when highlighting URLs: excluded parameters can either be left out (default behavior), or included but specially highlighted as ignored. An optional explanation text can be added as tooltip.
+
+```php
+$info = parseURL('https://mistralys.eu?foo=bar&bar=foo');
+$info->excludeParam('bar', 'This parameter is not needed anymore.');
+
+// enable highlighting excluded params
+$info->setHighlightExcluded(true);
+
+echo $info->getHighlighted();
+```
+
