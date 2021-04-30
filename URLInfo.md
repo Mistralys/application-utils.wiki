@@ -97,3 +97,20 @@ echo parseURL('https://mistralys.eu?foo=bar&bar=foo')
   ->getHighlighted();
 ```
 
+## Adding and removing parameters
+
+Query parameters can easily be added, removed or overwritten:
+
+```php
+echo parseURL('https://mistralys.eu?foo=bar&message=Hello')
+  ->removeParam('foo')
+  ->setParam('bar', 'foo') // Add the param
+  ->setParam('message', 'Bye') // Overwrite the value
+  ->getNormalized();
+```
+
+Output:
+
+```html
+https://mistralys.eu?bar=foo&message=Bye
+```
