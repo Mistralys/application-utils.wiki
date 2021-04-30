@@ -49,6 +49,8 @@ The `getNormalized()` method returns a sanitized version of the URL. Normalizing
 This guarantees that two URLs that have the same query parameters, but in a different order, can be easily recognized as being the same, like this:
 
 ```php
+use function AppUtils\parseURL;
+
 $urlA = parseURL('https://mistralys.eu?foo=bar&bar=foo');
 $urlB = parseURL('https://mistralys.eu?bar=foo&foo=bar');
 
@@ -71,10 +73,11 @@ For common URL schemes, some utility methods are available beyond checking the `
 It is possible to add query parameter names that should be ignored when normalizing the URL: they will simply be left out.
 
 ```php
-$info = parseURL('https://mistralys.eu?foo=bar&bar=foo');
-$info->excludeParam('bar');
+use function AppUtils\parseURL;
 
-echo $info->getNormalized();
+echo parseURL('https://mistralys.eu?foo=bar&bar=foo')
+  ->excludeParam('bar')
+  ->getNormalized();
 ```
 
 Output:
@@ -86,6 +89,8 @@ https://mistralys.eu?foo=bar
 This feature is taken into account when highlighting URLs: excluded parameters can either be left out (default behavior), or included but specially highlighted as ignored. An optional explanation text can be added, which will be used as tooltip for the parameter.
 
 ```php
+use function AppUtils\parseURL;
+
 echo parseURL('https://mistralys.eu?foo=bar&bar=foo')
   ->excludeParam('bar', 'This parameter is not needed anymore.');
   ->setHighlightExcluded(true) // enable highlighting excluded params
