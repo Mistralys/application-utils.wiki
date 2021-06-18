@@ -18,6 +18,21 @@ This will output the following:
 px
 ```
 
+### Working with instances
+
+Existing `NumberInfo` instances can be passed to `parseNumber()`. By default,
+this will return the existing instance. If you wish to create a new instance
+instead, set the forceNew parameter:
+
+```php
+use function AppUtils\parseNumber;
+
+$number = parseNumber(5);
+
+$sameInstance = parseNumber($number);
+$newInstance = parseNumber($number, true);
+```
+
 ## Normalization
 
 The parsing ignores all whitespace, and will convert numeric values with commas
