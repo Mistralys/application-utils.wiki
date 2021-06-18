@@ -18,6 +18,18 @@ This will output the following:
 px
 ```
 
+## Normalization
+
+The parsing ignores all whitespace, and will convert numeric values with commas
+to valid numeric notation with dots.
+
+The following numbers all give the same result:
+
+```
+parseNumber('15 px'); // 15px
+parseNumber('1,5em'); // 1.5em
+```
+
 ## Numeric operations
 
 Additions and subtractions work only of the units of the numbers
@@ -55,7 +67,8 @@ or CSS context.
 ### HTML attributes
 
 In HTML attributes, only numbers or percentages are allowed. As a result, units
-are ignored if they are not a percentage.
+are ignored if they are not a percentage. If the number has decimals, they are
+stripped.
 
 ```php
 use function AppUtils\parseNumber;
@@ -63,7 +76,7 @@ use function AppUtils\parseNumber;
 echo 'Percentage: '.parseNumber('500%')->toAttribute().PHP_EOL;
 echo 'Pixel value: '.parseNumber('50px')->toAttribute().PHP_EOL;
 echo 'Unitless number: '.parseNumber(44)->toAttribute().PHP_EOL;
-echo 'Non HTML units: '.parseNumber('1.5em')->toAttribute();
+echo 'Non HTML units: '.parseNumber('3.5em')->toAttribute();
 ```
 
 This will show the following result:
@@ -72,7 +85,7 @@ This will show the following result:
 Percentage: 500%
 Pixel value: 50
 Unitless number: 44
-Non HTML units: 1.5
+Non HTML units: 3
 ```
 
 ### CSS
