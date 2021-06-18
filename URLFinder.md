@@ -14,8 +14,8 @@ This will return the following array, in the order the URLs are found:
 
 ```php
 array(
-    'https://github.com',
-    'https://mistralys.com'
+    'https://mistralys.com',
+    'https://github.com'
 );
 ```
 
