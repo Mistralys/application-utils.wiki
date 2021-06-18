@@ -5,19 +5,42 @@ The `ConvedrtHelper_URLFinder` class can detect URLs and Email addresses in a st
 ```php
 use AppUtils\ConvertHelper;
 
-$subject = 'Lorem ipsum dolor https://github.com tempor incididunt ut labore info@mistralys.com ullamco laboris.';
+$subject = 'Lorem ipsum dolor https://mistralys.com tempor incididunt ut labore https://github.com ullamco laboris.';
 
-$all = ConvertHelper::createURLFinder($subject)
-->includeEmails()
-->getURLs();
+$urls = ConvertHelper::createURLFinder($subject)->getURLs();
 ```
 
-This will return the following array:
+This will return the following array, in the order the URLs are found:
 
 ```php
 array(
-    'mailto:info@mistralys.com',
-    'https://github.com'
+    'https://github.com',
+    'https://mistralys.com'
+);
+```
+
+> NOTE: Duplicate URLs are trimmed. 
+
+## Sorting results
+
+The resulting list can be sorted alphabetically by calling `enableSorting()`:
+
+```php
+use AppUtils\ConvertHelper;
+
+$subject = 'Lorem ipsum dolor https://mistralys.com tempor incididunt ut labore https://github.com ullamco laboris.';
+
+$urls = ConvertHelper::createURLFinder($subject)
+  ->enableSorting()
+  ->getURLs();
+```
+
+This will return the following array, sorted alphabetically:
+
+```php
+array(
+    'https://github.com',
+    'https://mistralys.com'
 );
 ```
 
