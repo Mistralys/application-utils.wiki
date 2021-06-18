@@ -24,7 +24,8 @@ class OperationRunner
     {
         $result = new OperationResult($this);
 
-        // Do something which can fail
+        // Do something which can fail gracefully, without having to
+        // throw an exception.
         $success = false;
 
         if($success) {
