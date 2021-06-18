@@ -27,6 +27,7 @@ The following numbers all give the same result:
 
 ```
 parseNumber('15 px'); // 15px
+parseNumber(' \t  15px \n   '); // 15px
 parseNumber('1,5em'); // 1.5em
 ```
 
