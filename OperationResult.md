@@ -1,5 +1,5 @@
 Simple class used to store the status message of any operation. It is meant to be used 
-as return value of the calling method, to make it easy to check if the operation succeeded,
+as return value of a method, to make it easy to check if the operation succeeded,
 and if not, access an error message.
 
 > One typical use case is a validation process, to store the validation message(s).
