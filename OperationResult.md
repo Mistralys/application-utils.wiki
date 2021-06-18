@@ -54,7 +54,7 @@ stores information on the error (or even success of the operation), and allows t
 information to be used later.
 
 A typical use case is a validation process: errors, warnings and notices can easily
-be stored, and displayed in the UI later.
+be stored (most likely directly as localized messages), and displayed in the UI later.
 
 ## Storing multiple states
 
