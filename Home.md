@@ -1,6 +1,6 @@
 # Application Utils Wiki
 
-## Available helper classes
+## Available pages
 
 * [BaseException](https://github.com/Mistralys/application-utils/wiki/BaseException) Exception class with extended functionality.
 * [BoolValue](https://github.com/Mistralys/application-utils/wiki/BoolValue) Object oriented boolean values with one-way "sticky" values.
