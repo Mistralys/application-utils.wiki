@@ -1,0 +1,71 @@
+Simple class used to store the status message of any operation. It is meant to be used 
+as return value of the calling method, to make it easy to check if the operation succeeded,
+and if not, access an error message.
+
+> One typical use case is a validation process, to store the validation message(s).
+
+It comes in two variants:
+
+- `OperationResult` to store a single status message.
+- `OperationResult_Collection` to store any amount of status messages.
+
+## Usage example
+
+The following class illustrates how `OperationResult` can be used to store the result of an operation.
+
+```php
+use AppUtils\OperationResult;
+
+class OperationRunner
+{
+    const ERROR_OP_FAILED = 10001;
+
+    function runOperation() : OperationResult
+    {
+        $result = new OperationResult($this);
+
+        // Do something which can fail
+        $success = false;
+
+        if($success) {
+            $result->makeSuccess('The operation was completed successfully.');
+        } else {
+            $result->makeError('The operation failed to run because of reasons.', self::ERROR_OP_FAILED);
+        }
+
+        return $result;
+    }
+}
+
+$runner = new OperationRunner();
+$result = $runner->runOperation();
+
+if($result->isError()) {
+    die('Operation runner failed: '.$result->getErrorMessage());
+}
+```
+
+## Storing multiple states
+
+Where it gets really interesting is storing any number of states. The `OperationResult_Collection` 
+class can be used as direct replacement of the `OperationResult` class. Every call to any of the
+`makeXXX()` methods then adds a new status message.
+
+Alternatively, `addResult()` can be used to add an existing `OperationResult` instance to the collection.
+
+> Existing collections may also be added, their results are then merged with the collection.
+
+Utility methods make it easy to work with all the stored states:
+
+- `containsCode()` Is there a status with the specified code?
+- `countErrors()` Count the amount of errors.
+- `countWarnings()` Count the amount of warnings.
+- `countNotices()` Count the amount of notices.
+- `countSuccesses()` Count the amount of successful operations.
+- `getErrors()` Get all error results.
+- `getWarnings()` Get all warning results.
+- `getNotices()` Get all notices.
+- `getSuccesses()` Get all successful results.
+
+
+
