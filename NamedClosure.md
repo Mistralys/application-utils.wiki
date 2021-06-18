@@ -97,6 +97,10 @@ class ExampleClass
 }
 ```
 
+> NOTE: The ConvertHelper::callback2string() works even if the target method
+  is not callable (which is the case here with a private method). This guarantees
+  that the description is always meaningful.
+
 ## Dumping callables
 
 If all closures are created using the named closure wrapper, they will automatically be recognized by all helpers in the package.
