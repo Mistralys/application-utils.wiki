@@ -31,6 +31,24 @@ parseNumber(' \t  15px \n   '); // 15px
 parseNumber('1,5em'); // 1.5em
 ```
 
+## Getting number information
+
+A number of methods are available to get information on the parsed number:
+
+- `isEven()` Is it an even number? 
+- `isNegative()` Is it a negative number? 
+- `isPositive()` It it a positive number?
+- `isPercent()` Is it a percentage?
+- `isPixels()` Is it a pixel value?
+- `isEmpty()` Is it empty or invalid?
+- `isZero()` Does it equal 0?
+- `isZeroOrEmpty()` Is it a zero, or empty/invalid?
+- `isUnitDecimal()` Do the number's units allow decimals?
+- `isUnitInteger()` Do the number's units only allow integers?
+- `hasDecimals()` Does the number have decimals?
+- `hasUnits()` Have units been specified?
+- `hasValue()` Is a valid value present? (not zero or empty)
+
 ## Numeric operations
 
 Additions and subtractions work only of the units of the numbers
