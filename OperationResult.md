@@ -45,6 +45,16 @@ if($result->isError()) {
 }
 ```
 
+## OperationResult vs Exceptions
+
+The result class is not meant as a replacement for exceptions. It is to be used in 
+situations where a failed operation does not need the application to be halted. It
+stores information on the error (or even success of the operation), and allows this
+information to be used later.
+
+A typical use case is a validation process: errors, warnings and notices can easily
+be stored, and displayed in the UI later.
+
 ## Storing multiple states
 
 Where it gets really interesting is storing any number of states. The `OperationResult_Collection` 
