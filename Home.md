@@ -21,8 +21,8 @@
 
 ## Global functions
 
-* **parseNumber**: object oriented access to a number with or without units (CSS/HTML).
-* **parseURL**: object oriented access to information on an URI string.
-* **parseVariable**: object oriented access to information on any PHP variable.
-* **parseThrowable**: object oriented access to information on an exception or throwable.
-* **restoreThrowable**: restore a throwable info from a previously serialized array.
+* [parseNumber()](https://github.com/Mistralys/application-utils/wiki/NumberInfo): object oriented access to a number with or without units (CSS/HTML).
+* [parseURL()](https://github.com/Mistralys/application-utils/wiki/URLInfo): object oriented access to information on an URI string.
+* [parseVariable()](https://github.com/Mistralys/application-utils/wiki/URLInfo): object oriented access to information on any PHP variable.
+* [parseThrowable()](https://github.com/Mistralys/application-utils/wiki/ThrowableInfo): object oriented access to information on an exception or Throwable.
+* [restoreThrowable()](https://github.com/Mistralys/application-utils/wiki/ThrowableInfo): restore a Throwable info from a previously serialized array.
