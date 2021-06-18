@@ -5,7 +5,7 @@ The `ConvedrtHelper_URLFinder` class can detect URLs and Email addresses in a st
 ```php
 use AppUtils\ConvertHelper;
 
-$subject = 'Lorem ipsum dolor https://mistralys.com tempor incididunt ut labore https://github.com ullamco laboris.';
+$subject = 'Lorem ipsum dolor https://mistralys.com tempor incididunt https://github.com ullamco laboris.';
 
 $urls = ConvertHelper::createURLFinder($subject)->getURLs();
 ```
@@ -28,7 +28,7 @@ The resulting list can be sorted alphabetically by calling `enableSorting()`:
 ```php
 use AppUtils\ConvertHelper;
 
-$subject = 'Lorem ipsum dolor https://mistralys.com tempor incididunt ut labore https://github.com ullamco laboris.';
+$subject = 'Lorem ipsum dolor https://mistralys.com tempor incididunt https://github.com ullamco laboris.';
 
 $urls = ConvertHelper::createURLFinder($subject)
   ->enableSorting()
