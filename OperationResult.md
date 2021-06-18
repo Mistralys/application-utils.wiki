@@ -56,19 +56,20 @@ information to be used later.
 A typical use case is a validation process: errors, warnings and notices can easily
 be stored (most likely directly as localized messages), and displayed in the UI later.
 
-## Storing multiple states
+## Storing multiple results
 
-Where it gets really interesting is storing any number of states. The `OperationResult_Collection` 
-class can be used as direct replacement of the `OperationResult` class. Every call to any of the
-`makeXXX()` methods then adds a new status message.
+The `OperationResult_Collection` class can be used as direct replacement of the 
+`OperationResult` class. Every call to any of the `makeXXX()` methods then adds a new
+result to the collection. All methods like `isError()` then take into account all
+results that were added.
 
-Alternatively, `addResult()` can be used to add an existing `OperationResult` instance to the collection.
+The `addResult()` method can also be used to add an existing `OperationResult` instance 
+to the collection, or even another collection (in which case its results are merged into
+the collection).
 
-> Existing collections may also be added, their results are then merged with the collection.
+Utility methods make it easy to work with all the stored results:
 
-Utility methods make it easy to work with all the stored states:
-
-- `containsCode()` Is there a status with the specified code?
+- `containsCode()` Is there a result with the specified code?
 - `countErrors()` Count the amount of errors.
 - `countWarnings()` Count the amount of warnings.
 - `countNotices()` Count the amount of notices.
