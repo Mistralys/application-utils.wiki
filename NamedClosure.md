@@ -1,4 +1,4 @@
-The `NamedClosure` class is used to wrap closures, to be able to describe them and easily identify them again later. It can be used as a direct replacement of the closure.
+The `NamedClosure` class is used to wrap closures, to be able to describe them and easily identify them again later. It can be used as a direct replacement of the PHP native Closure class.
 
 ## Usage
 
