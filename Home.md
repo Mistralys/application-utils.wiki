@@ -2,22 +2,22 @@
 
 ## Available helper classes
 
-* [BaseException](https://github.com/Mistralys/application-utils/wiki/BaseException)
-* [BoolValue](https://github.com/Mistralys/application-utils/wiki/BoolValue)
-* [Classable](https://github.com/Mistralys/application-utils/wiki/Classable)
-* [ConvertHelper](https://github.com/Mistralys/application-utils/wiki/ConvertHelper)
-* [FileHelper](https://github.com/Mistralys/application-utils/wiki/FileHelper)
-* [IniHelper](https://github.com/Mistralys/application-utils/wiki/IniHelper)
-* [NamedClosure](https://github.com/Mistralys/application-utils/wiki/NamedClosure)
-* [NumberInfo](https://github.com/Mistralys/application-utils/wiki/NumberInfo)
-* [OperationResult](https://github.com/Mistralys/application-utils/wiki/OperationResult)
-* [Optionable](https://github.com/Mistralys/application-utils/wiki/Optionable)
-* [PathsReducer](https://github.com/Mistralys/application-utils/wiki/PathsReducer)
-* [Request](https://github.com/Mistralys/application-utils/wiki/Request)
-* [StringBuilder](https://github.com/Mistralys/application-utils/wiki/StringBuilder)
-* [ThrowableInfo](https://github.com/Mistralys/application-utils/wiki/ThrowableInfo)
-* [URLInfo](https://github.com/Mistralys/application-utils/wiki/URLInfo)
-* [VariableInfo](https://github.com/Mistralys/application-utils/wiki/VariableInfo)
+* [BaseException](https://github.com/Mistralys/application-utils/wiki/BaseException) Exception class with extended functionality.
+* [BoolValue](https://github.com/Mistralys/application-utils/wiki/BoolValue) Object oriented boolean values with one-way "sticky" values.
+* [Classable](https://github.com/Mistralys/application-utils/wiki/Classable) Trait for elements that can have classes, like HTML elements.
+* [ConvertHelper](https://github.com/Mistralys/application-utils/wiki/ConvertHelper) Converting dates, strings, transliterating and more.
+* [FileHelper](https://github.com/Mistralys/application-utils/wiki/FileHelper) File system utility methods and file finder.
+* [IniHelper](https://github.com/Mistralys/application-utils/wiki/IniHelper) INI file reader and editor.
+* [NamedClosure](https://github.com/Mistralys/application-utils/wiki/NamedClosure) Wrapper for closures with the possibility to add a description.
+* [NumberInfo](https://github.com/Mistralys/application-utils/wiki/NumberInfo) Access and modify numbers with or without units.
+* [OperationResult](https://github.com/Mistralys/application-utils/wiki/OperationResult) Drop-in class to store the status of the result of any operation.
+* [Optionable](https://github.com/Mistralys/application-utils/wiki/Optionable) Trait for elements which allow setting options, with strong typing.
+* [PathsReducer](https://github.com/Mistralys/application-utils/wiki/PathsReducer) Reduce a list of absolute paths to a common root. 
+* [Request](https://github.com/Mistralys/application-utils/wiki/Request) Validate, filter and access request variables.
+* [StringBuilder](https://github.com/Mistralys/application-utils/wiki/StringBuilder) Easily concatenate strings, with formatting helpers, in a chainable interface.
+* [ThrowableInfo](https://github.com/Mistralys/application-utils/wiki/ThrowableInfo) Exception analysis tool for debugging, and persisting them to storage.
+* [URLInfo](https://github.com/Mistralys/application-utils/wiki/URLInfo) An object oriented parse_url with fixes for a number of pitfalls.
+* [VariableInfo](https://github.com/Mistralys/application-utils/wiki/VariableInfo) Information on any PHP variable types with string conversion.
 
 ## Global functions
 
