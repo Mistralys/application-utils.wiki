@@ -1,4 +1,4 @@
-The `ConvedrtHelper_URLFinder` class can detect URLs and Email addresses in a string.
+The `ConvertHelper_URLFinder` class can detect URLs and Email addresses in a string.
 
 ## Usage example
 
