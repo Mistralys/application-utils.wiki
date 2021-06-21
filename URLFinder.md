@@ -10,13 +10,11 @@ $subject = 'Lorem ipsum dolor https://mistralys.com tempor incididunt https://gi
 $urls = ConvertHelper::createURLFinder($subject)->getURLs();
 ```
 
-This will return the following array, in the order the URLs are found:
+This will return an indexed array with the following URLs, in the order they are found:
 
-```php
-array(
-    'https://mistralys.com',
-    'https://github.com'
-);
+```
+https://mistralys.com
+https://github.com
 ```
 
 > NOTE: Duplicate URLs are trimmed. 
@@ -35,13 +33,11 @@ $urls = ConvertHelper::createURLFinder($subject)
   ->getURLs();
 ```
 
-This will return the following array, sorted alphabetically:
+This will return the following URLs, sorted alphabetically:
 
 ```php
-array(
-    'https://github.com',
-    'https://mistralys.com'
-);
+https://github.com
+https://mistralys.com
 ```
 
 ## Detecting duplicate URLs
