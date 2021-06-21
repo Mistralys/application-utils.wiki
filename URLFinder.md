@@ -28,7 +28,7 @@ use AppUtils\ConvertHelper;
 
 $subject = 'Lorem ipsum dolor: info@mistralys.com tempor incididunt, webmaster@mistralys.com.';
 
-$urls = ConvertHelper::createURLFinder($subject)->getURLs();
+$urls = ConvertHelper::createURLFinder($subject)->getEmails();
 ```
 
 This will return the following email addresses, in the order they were found:
@@ -51,7 +51,7 @@ $subject = 'Lorem ipsum dolor: info@mistralys.com tempor incididunt, webmaster@m
 
 $urls = ConvertHelper::createURLFinder($subject)
   ->omitMailto()
-  ->getURLs();
+  ->getEmails();
 ```
 
 This will return the following email addresses:
