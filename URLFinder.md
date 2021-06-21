@@ -19,6 +19,31 @@ https://github.com
 
 > NOTE: Duplicate URLs are trimmed (see "Detecting duplicate URLs"). 
 
+## Finding Email addresses
+
+Use `getEmails()` to fetch all Email addresses instead of the regular URLs.
+
+```php
+use AppUtils\ConvertHelper;
+
+$subject = 'Lorem ipsum dolor: info@mistralys.com tempor incididunt, webmaster@mistralys.com.';
+
+$urls = ConvertHelper::createURLFinder($subject)->getURLs();
+```
+
+This will return the following email addresses, in the order they were found:
+
+```
+info@mistralys.com
+webmaster@mistralys.com
+```
+
+> Use `enableSorting()` to sort the results alphabetically.
+
+## Finding both URLs and Email addresses
+
+By default, you have to use either `getURLs()` or `getEmails()` to fetch these results separately. With `includeEmails()`, `getURL()` will return both regular URLs and Email addresses. Sorting then works for both as well.
+
 ## Sorting results
 
 The resulting list can be sorted alphabetically by calling `enableSorting()`:
