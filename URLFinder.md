@@ -44,6 +44,37 @@ array(
 );
 ```
 
+## Including relative paths in HTML documents
+
+When finding URLs in HTML documents, its is also possible to extract all relative URLs from known tag attributes like `href` and `src`, by enabling the feature with `enableHTMLAttributes()`:
+
+```php
+use AppUtils\ConvertHelper;
+
+$html = 
+'<html>'.
+  '<head>'.
+    '<script src="libraries/js/site.js"></script>'.
+    '<link href="libraries/css/layout.css">'.
+  '</head>'.
+  '<body>'.
+    '<a href="https://github.com">GitHub</a>'.
+  '</body>'.
+'</html>';
+
+$urls = ConvertHelper::createURLFinder($html)
+  ->enableHTMLAttributes()
+  ->getURLs();
+```
+
+This will extract the following URLs from the document:
+
+```
+libraries/js/site.js
+libraries/css/layout.css
+https://github.com
+```
+
 ## Automatically parse URLs
 
 Use the method `getInfos()` to retrieve [URLInfo](https://github.com/Mistralys/application-utils/wiki/URLInfo) 
