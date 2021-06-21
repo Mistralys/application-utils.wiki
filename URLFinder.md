@@ -72,6 +72,8 @@ https://github.com
 https://github.com?paramA=foo&paramB=bar
 ```
 
+> Normalizing will work on any combination of case and parameters.
+
 ## Including relative paths in HTML documents
 
 When finding URLs in HTML documents, its is also possible to extract all relative URLs from known tag attributes like `href` and `src`, by enabling the feature with `enableHTMLAttributes()`:
