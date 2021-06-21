@@ -17,7 +17,7 @@ https://mistralys.com
 https://github.com
 ```
 
-> NOTE: Duplicate URLs are trimmed. 
+> NOTE: Duplicate URLs are trimmed (see "Detecting duplicate URLs"). 
 
 ## Sorting results
 
