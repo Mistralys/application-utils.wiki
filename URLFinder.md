@@ -34,11 +34,32 @@ $urls = ConvertHelper::createURLFinder($subject)->getURLs();
 This will return the following email addresses, in the order they were found:
 
 ```
-info@mistralys.com
-webmaster@mistralys.com
+mailto:info@mistralys.com
+mailto:webmaster@mistralys.com
 ```
 
 > Use `enableSorting()` to sort the results alphabetically.
+
+### Omitting the mailto scheme
+
+As the previous example shows, all Email addresses are returned with the `mailto:` prefix. This can be deactivated with `omitMailto()`.
+
+```php
+use AppUtils\ConvertHelper;
+
+$subject = 'Lorem ipsum dolor: info@mistralys.com tempor incididunt, webmaster@mistralys.com.';
+
+$urls = ConvertHelper::createURLFinder($subject)
+  ->omitMailto()
+  ->getURLs();
+```
+
+This will return the following email addresses:
+
+```
+info@mistralys.com
+webmaster@mistralys.com
+```
 
 ## Finding both URLs and Email addresses
 
