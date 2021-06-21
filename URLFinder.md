@@ -44,6 +44,38 @@ array(
 );
 ```
 
+## Detecting duplicate URLs
+
+By default, the finder will recognize duplicates, but only if the URLs are exactly the same. Using a different case in the host, for example, will not detect that `https://GitHub.com` is the same as `https://github.com`.
+
+The normalizing feature will detect such duplicates. It even detects URLs that have the same query parameters, but in a different order. This feature can be enabled using `enableNormalizing()`.
+
+```php
+use AppUtils\ConvertHelper;
+
+$subject = '
+// Different case
+https://GitHub.com 
+https://github.com
+HTTPS://GITHUB.COM
+
+// Same parameters, different order
+https://github.com?paramB=bar&paramA=foo
+https://github.com?paramA=foo&paramB=bar
+';
+
+$urls = ConvertHelper::createURLFinder($subject)
+  ->enableNormalizing()
+  ->getURLs();
+```
+
+This will return the following URLs:
+
+```
+https://github.com
+https://github.com?paramA=foo&paramB=bar
+```
+
 ## Including relative paths in HTML documents
 
 When finding URLs in HTML documents, its is also possible to extract all relative URLs from known tag attributes like `href` and `src`, by enabling the feature with `enableHTMLAttributes()`:
