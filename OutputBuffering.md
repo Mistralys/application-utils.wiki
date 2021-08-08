@@ -46,15 +46,14 @@ and `flush()` automatically stop the buffering.
 
 The helper uses the native PHP methods, but its checks of the
 buffering level and whether the buffering is active are done
-separately. 
+separately from the native PHP methods. 
 
 In practice, this means that calling `isActive()` will return
-false if output buffering has been started by the native methods.
+`false` if output buffering has not been started by the helper.
 Only calls made with the helper are tracked.
 
-> This allows working with the helper even if a script outside
-> of your application is already doing output buffering in the
-> request.
+> This means that you can safely mix native calls with the 
+> helper's methods.
 
 # Error checks
 
