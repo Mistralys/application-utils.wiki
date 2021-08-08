@@ -1,4 +1,4 @@
-# Avoiding type checks
+## Avoiding type checks
 
 This helper makes working with output buffering easier: The 
 return values of all output buffering methods can return a 
@@ -20,7 +20,7 @@ function renderContent() : string
 The helper solves this by doing these checks for you, and 
 handling them with exceptions.
 
-# Usage
+## Usage
 
 The `OutputBuffering` class is static, and can be simply 
 used like this:
@@ -45,7 +45,52 @@ and `flush()` automatically stop the buffering.
 > If you wish to use the more advanced features of the output 
 > buffering, you will have to use the native functions.
 
-# Separate buffering scope
+### Examples
+
+#### Getting the buffer
+
+Fetching the content of the buffer into a variable.
+
+```php
+use \AppUtils\OutputBuffering;
+
+OutputBuffering::start();
+
+echo 'Content';
+
+$content = OutputBuffering::get();
+```
+
+#### Flushing the buffer
+
+Flush the content of the buffer to standard output.
+
+```php
+use \AppUtils\OutputBuffering;
+
+OutputBuffering::start();
+
+echo 'Content';
+
+OutputBuffering::flush();
+```
+
+#### Clearing the buffer
+
+Stop the buffer, without using its contents.
+
+```php
+use \AppUtils\OutputBuffering;
+
+OutputBuffering::start();
+
+echo 'Content';
+
+OutputBuffering::stop();
+```
+
+
+## Separate buffering scope
 
 The helper uses the native PHP methods, but all checks of the
 buffering level and whether the buffering is active are done
@@ -58,7 +103,7 @@ Only calls made with the helper are tracked.
 > This means that you can safely mix native calls with the 
 > helper's methods.
 
-# Error checks
+## Error checks
 
 The helper will do some basic error checking, like trying to stop
 the buffer if it has not been started. However, it cannot check
