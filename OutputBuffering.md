@@ -134,3 +134,5 @@ function checkBuffers() : void
     }
 }
 ```
+
+> This can also be used to check the native PHP buffering.
