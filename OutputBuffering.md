@@ -1,11 +1,10 @@
 # Avoiding type checks
 
-This helper makes working with output buffering easier: Usually 
-the return values of all output buffering methods can return a 
-boolean `false`, which needs to be checked each time. 
+This helper makes working with output buffering easier: The 
+return values of all output buffering methods can return a 
+boolean `false`, which must be checked each time. 
 
-As a result, the following is not safe, as `ob_get_clean()` can 
-return false (even if it's not likely, it's still bad practice):
+As a result, the following is not safe:
 
 ```php
 function renderContent() : string
@@ -16,11 +15,15 @@ function renderContent() : string
 }
 ```
 
-The helper solves this by doing these checks for you, and handling them with exceptions.
+> Even if it's not likely to fail, it's still bad practice.
+
+The helper solves this by doing these checks for you, and 
+handling them with exceptions.
 
 # Usage
 
-The `OutputBuffering` class is static, and can be simply used like this:
+The `OutputBuffering` class is static, and can be simply 
+used like this:
 
 ```php
 use \AppUtils\OutputBuffering;
@@ -44,7 +47,7 @@ and `flush()` automatically stop the buffering.
 
 # Separate buffering scope
 
-The helper uses the native PHP methods, but its checks of the
+The helper uses the native PHP methods, but all checks of the
 buffering level and whether the buffering is active are done
 separately from the native PHP methods. 
 
