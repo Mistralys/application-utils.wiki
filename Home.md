@@ -12,6 +12,7 @@
 * [NumberInfo](https://github.com/Mistralys/application-utils/wiki/NumberInfo) Access and modify numbers with or without units.
 * [OperationResult](https://github.com/Mistralys/application-utils/wiki/OperationResult) Drop-in class to store the status of the result of any operation.
 * [Optionable](https://github.com/Mistralys/application-utils/wiki/Optionable) Trait for elements which allow setting options, with strong typing.
+* [OutputBuffering](https://github.com/Mistralys/application-utils/wiki/OutputBuffering) Wrapper for output buffering with exception error handling.
 * [PathsReducer](https://github.com/Mistralys/application-utils/wiki/PathsReducer) Reduce a list of absolute paths to a common root. 
 * [Request](https://github.com/Mistralys/application-utils/wiki/Request) Validate, filter and access request variables.
 * [StringBuilder](https://github.com/Mistralys/application-utils/wiki/StringBuilder) Easily concatenate strings, with formatting helpers, in a chainable interface.
