@@ -114,3 +114,23 @@ only it knows when a request is completed. It can use the method
 `isActive()` to check if buffering is still active, and act 
 accordingly.
 
+### Shutdown function check
+
+One way to verify if all buffers have been stopped correctly is
+to do this during shutdown, and store a log message (since 
+exceptions cannot be thrown at shutdown). This can then be evaluated
+later to identify where in the application the buffers are not
+stopped correctly.
+
+```php
+register_shutdown_function('checkBuffers');
+
+function checkBuffers() : void
+{
+    if(OutputBuffering::isActive()) 
+    {
+        // Not all buffers are stopped.
+        // Log this somewhere
+    }
+}
+```
