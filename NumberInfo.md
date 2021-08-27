@@ -46,7 +46,10 @@ use function AppUtils\parseNumberImmutable;
 
 $number = parseNumberImmutable(5);
 
+// $added is a new instance
 $added = $number->add(1);
+
+// $subtracted is a new instance yet again
 $subtracted = $added->subtract(1);
 ```
 
