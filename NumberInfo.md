@@ -33,9 +33,29 @@ $sameInstance = parseNumber($number);
 $newInstance = parseNumber($number, true);
 ```
 
+### Immutable instances
+
+The `NumberInfo_Immutable` class guarantees that each instance is immutable,
+every method that changes the value returning a new immutable instance. This
+can make it easier to handle many mathematical operations.
+
+Simply use the function `parseNumberImmutable()` instead of `parseNumber()`.
+
+```php
+use function AppUtils\parseNumberImmutable;
+
+$number = parseNumberImmutable(5);
+
+$added = $number->add(1);
+$subtracted = $added->subtract(1);
+```
+
+> The only case where `parseNumberImmutable()` will return the same instance
+> is if the number instance being parsed is exactly the same.
+
 ## Normalization
 
-The parsing ignores all whitespace, and will convert numeric values with commas
+The parsing ignores all white space, and will convert numeric values with commas
 to valid numeric notation with dots.
 
 The following numbers all give the same result:
