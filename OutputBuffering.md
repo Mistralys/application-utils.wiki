@@ -15,7 +15,7 @@ function renderContent() : string
 }
 ```
 
-> Even if it's not likely to fail, it's still bad practice.
+> Even if it is unlikely to fail, it is still bad practice.
 
 The helper solves this by doing these checks for you, and 
 handling them with exceptions.
