@@ -157,6 +157,19 @@ Output:
 <a href="https://github.com/Mistralys/application-utils" target="_blank">AppUtils</a>
 ```
 
+### Linking text in a sentence
+
+When linking, you may sometimes want to leave the link text in to make the translator's job easier. 
+In this case, the link can be split into the opening and closing tags:
+
+```php
+echo t(
+    'Check out our %1$sdocumentation%2$s',
+    sb()->linkOpen('https://mistralys.com'),
+    sb()->linkClose()
+);
+```
+
 ## Adding translated text
 
 ```php
