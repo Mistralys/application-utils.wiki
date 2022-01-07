@@ -32,6 +32,7 @@ echo HTMLTag::create('select')
    ->prop('multiple')
    ->renderOpen();
 ```
+Output:
 
 ```html
 <select name="product" multiple>
@@ -47,6 +48,8 @@ echo HTMLTag::create('link')
     ->href('/path/to/stylesheet.css')
     ->setSelfClosing();
 ```
+
+Output:
 
 ```html
 <link rel="stylesheet" href="/path/to/stylesheet.css">
@@ -64,7 +67,7 @@ echo HTMLTag::create('link')
     ->href('/path/to/stylesheet.css')
     ->setSelfClosing();
 ```
-
+Output:
 ```html
 <link rel="stylesheet" href="/path/to/stylesheet.css"/>
 ```
