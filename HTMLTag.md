@@ -9,7 +9,7 @@ echo HTMLTag::create('code')
    ->addClass('preformatted')
    ->id('code-snippet')
    ->attr('data-format', 'pretty')
-   ->content('Content here');
+   ->addText('Content here');
 ```
 
 Output (formatted for readability):
@@ -88,3 +88,27 @@ Output:
 ```html
 <p class="abstract">Paragraph</p>
 ```
+
+## Building tag contents
+
+The contents of tags are based on a [StringBuilder][] instance. The following methods are built in to add contents:
+
+- `setContent()` Sets (and replaces) the current content
+- `addText()` Appends a bit of text (with space at the end)
+- `appendHTML()` Appends HTML code (without space)
+
+If this is not sufficient, use the `$content` property to work directly with the [StringBuilder][] instance:
+
+```php
+use AppUtils;
+
+$tag = HTMLTag::create('div');
+
+$tag->content
+    ->note()
+    ->t('Read the documentation!');
+
+echo $tag;
+```
+
+[StringBuilder]: https://github.com/Mistralys/application-utils/wiki/StringBuilder
