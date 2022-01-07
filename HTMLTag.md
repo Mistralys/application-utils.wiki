@@ -40,6 +40,25 @@ echo HTMLTag::create('select')
 #### Self-closing tags
 
 ```php
+use AppUtils;
+
+echo HTMLTag::create('link')
+    ->attr('rel', 'stylesheet')
+    ->href('/path/to/stylesheet.css')
+    ->setSelfClosing();
+```
+
+```html
+<link rel="stylesheet" href="/path/to/stylesheet.css">
+```
+
+When generating XHTML, the slash can be enabled globally:
+
+```php
+use AppUtils;
+
+HTMLTag::getGlobalOptions()->setSelfCloseSlash();
+
 echo HTMLTag::create('link')
     ->attr('rel', 'stylesheet')
     ->href('/path/to/stylesheet.css')
@@ -49,3 +68,4 @@ echo HTMLTag::create('link')
 ```html
 <link rel="stylesheet" href="/path/to/stylesheet.css"/>
 ```
+
