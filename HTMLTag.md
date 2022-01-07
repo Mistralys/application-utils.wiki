@@ -8,13 +8,31 @@ use AppUtils;
 echo HTMLTag::create('code')
    ->addClass('preformatted')
    ->id('code-snippet')
+   ->attr('data-format', 'pretty')
    ->content('Content here');
 ```
 
 Output (formatted for readability):
 
 ```html
-<code class="preformatted" id="code-snippet">
+<code class="preformatted" id="code-snippet" data-format="pretty">
     Content here
 </code>
+```
+
+### Examples
+
+#### Adding a property
+
+```
+use AppUtils;
+
+echo HTMLTag::create('select')
+   ->name('product')
+   ->prop('multiple')
+   ->renderOpen();
+```
+
+```html
+<select name="product" multiple>
 ```
