@@ -20,9 +20,9 @@ Output (formatted for readability):
 </code>
 ```
 
-### Examples
+## Examples
 
-#### Adding properties
+### Adding properties
 
 ```php
 use AppUtils;
@@ -38,7 +38,7 @@ Output:
 <select name="product" multiple>
 ```
 
-#### Self-closing tags
+### Self-closing tags
 
 ```php
 use AppUtils;
@@ -72,3 +72,19 @@ Output:
 <link rel="stylesheet" href="/path/to/stylesheet.css"/>
 ```
 
+## Canned tags
+
+The `CannedTags` utility class has a number of predefined methods for commonly used tags, which can be used to quickly create these tags.
+
+```php
+use AppUtils\HTMLTag\CannedTags;
+
+echo CannedTags::p('Paragraph')
+    ->addClass('abstract');
+```
+
+Output:
+
+```html
+<p class="abstract">Paragraph</p>
+```
