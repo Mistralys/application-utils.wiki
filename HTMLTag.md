@@ -22,9 +22,9 @@ Output (formatted for readability):
 
 ### Examples
 
-#### Adding a property
+#### Adding properties
 
-```
+```php
 use AppUtils;
 
 echo HTMLTag::create('select')
@@ -35,4 +35,17 @@ echo HTMLTag::create('select')
 
 ```html
 <select name="product" multiple>
+```
+
+#### Self-closing tags
+
+```php
+echo HTMLTag::create('link')
+    ->attr('rel', 'stylesheet')
+    ->href('/path/to/stylesheet.css')
+    ->setSelfClosing();
+```
+
+```html
+<link rel="stylesheet" href="/path/to/stylesheet.css"/>
 ```
