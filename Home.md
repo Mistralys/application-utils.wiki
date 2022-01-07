@@ -7,6 +7,7 @@
 * [Classable](https://github.com/Mistralys/application-utils/wiki/Classable) Trait for elements that can have classes, like HTML elements.
 * [ConvertHelper](https://github.com/Mistralys/application-utils/wiki/ConvertHelper) Converting dates, strings, transliterating and more.
 * [FileHelper](https://github.com/Mistralys/application-utils/wiki/FileHelper) File system utility methods and file finder.
+* [HTMLTag](https://github.com/Mistralys/application-utils/wiki/HTMLTag) Object-Oriented HTML tag generator.
 * [IniHelper](https://github.com/Mistralys/application-utils/wiki/IniHelper) INI file reader and editor.
 * [NamedClosure](https://github.com/Mistralys/application-utils/wiki/NamedClosure) Wrapper for closures with the possibility to add a description.
 * [NumberInfo](https://github.com/Mistralys/application-utils/wiki/NumberInfo) Access and modify numbers with or without units.
