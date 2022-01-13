@@ -134,7 +134,34 @@ display:block !important;font-size:1.1em !important
 > Note: If a value already contains an `!important` flag, setting the 
 > important parameter to true will not cause the flag to be duplicated.
 
-## Switching to style sheet mode
+### Creating from an existing array
+
+The styles will be added using the `styleAuto()` method, allowing for 
+complex value types.
+
+```php
+use AppUtils;
+
+$styles = array(
+    'display' => 'block',
+    'width' => '500px',
+    'height' => parseNumber('50%')
+);
+
+StyleCollection::create($styles)
+    ->display();
+```
+
+Output:
+
+```css
+display:block;height:50%;width:500px
+```
+
+> Note: This is the same as using the `setStyles()` method, which
+> can be used after the collection has been created.
+
+### Switching to style sheet mode
 
 In style sheet mode, the styles are rendered for usage in CSS selectors,
 with indentation and formatting tweaks to follow the main standard.
