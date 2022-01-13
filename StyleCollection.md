@@ -17,12 +17,17 @@ Output:
 display:block;width:100%
 ```
 
-## Usage
+## Advanced usage
 
-### Style sorting
+### General rules
 
-Note that by default, the styles are sorted alphabetically by name. This can be turned off in
-the options, see "Setting options".
+* **Style sorting**: By default, styles are sorted alphabetically by name. This 
+  can be turned off in the options, see "Setting options".
+* **Stripping empty values**: Styles with an empty value are ignored. Considered 
+  empty are empty strings, as well as `NULL`.
+* **Replacing styles**: Setting an existing style again will overwrite any existing
+  value. The only exception is setting an existing style to an empty value, which
+  does not remove the existing value. Use `removeStyle()` for this.
 
 ### Removing styles
 
@@ -34,6 +39,8 @@ $collection = StyleCollection::create()
 
 $collection->remove('display');
 ```
+
+> Removing a style that has not been added has no effect.
 
 ### Parsing existing style strings
 
