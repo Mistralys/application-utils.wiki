@@ -11,7 +11,7 @@ StyleCollection::create()
     ->display();
 ```
 
-Will output:
+Output:
 
 ```css
 display:block;width:100%
@@ -19,15 +19,38 @@ display:block;width:100%
 
 ## Usage
 
-### Adding styles
+### Style sorting
+
+Note that by default, the styles are sorted alphabetically by name. This can be turned off in
+the options, see "Setting options".
 
 ### Removing styles
 
 ```php
-$collection = StyleCollection::create();
+use AppUtils;
+
+$collection = StyleCollection::create()
+   ->style('display', 'block');
+
+$collection->remove('display');
 ```
 
-### Adding styles from a string
+### Parsing existing style strings
+
+```php
+use AppUtils;
+
+StyleCollection::create()
+    ->parseStylesString('width:500px;line-height:12px')
+    ->style('height', '200px')
+    ->display();
+```
+
+Output:
+
+```css
+height:200px;line-height:12px;width:500px;
+```
 
 ### Working with NumberInfo
 
@@ -49,6 +72,38 @@ Output:
 ```css
 width:500px;line-height:12px
 ```
+
+### Automatic value type handling
+
+The default method `style()` only accepts string values. The `styleAuto()` method accepts a wider range of values:
+
+* `string`
+* `int`
+* `float`
+* `NumberInfo` instance
+* Object that implements `Interface_Stringable`
+* `NULL`
+
+This makes it an easy catch-all, with the guarantee that the style will be ignored 
+if the resulting value is an empty string.
+
+```php
+StyleCollection::create()
+    ->style('string', 'foo')
+    ->style('int', 500)
+    ->style('float', 25.6))
+    ->style('stringable', sb()->add('test')) // implements the Stringable interface
+    ->style('null', null)
+    ->display;
+```
+
+Output:
+
+```css
+float:25.6;int:500;string:foo;stringable:test
+```
+
+> Note: null does not appear in the list, as it is an empty value.
 
 ### `!important` flags
 
