@@ -134,8 +134,30 @@ display:block !important;font-size:1.1em !important
 > Note: If a value already contains an `!important` flag, setting the 
 > important parameter to true will not cause the flag to be duplicated.
 
+## Switching to style sheet mode
+
+In style sheet mode, the styles are rendered for usage in CSS selectors,
+with indentation and formatting tweaks to follow the main standard.
+
+```php
+use AppUtils;
+
+StyleCollection::create()
+    ->style('display', 'block')
+    ->style('width', '500px')
+    ->configureForStylesheet()
+    ->display();
+```
+
+Output:
+
+```css
+    display: block;
+    width: 500px;
+```
+
 ## Setting options
 
 
-## Rendering for style sheets
+
 
