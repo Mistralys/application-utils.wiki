@@ -161,6 +161,51 @@ display:block;height:50%;width:500px
 > Note: This is the same as using the `setStyles()` method, which
 > can be used after the collection has been created.
 
+### Merging collections
+
+#### Modify an existing collection
+
+```php
+use AppUtils;
+
+$fontStyles = StyleCollection::create()
+    ->style('font-family', 'Arial')
+    ->style('font-size', '1.1em');
+
+$sizeStyles = StyleCollection::create()
+    ->style('width', '50%')
+    ->style('height', '50%');
+
+// Copy all size styles into the font collection
+$fontStyles->mergeWith($sizeStyles);
+```
+
+#### Merge collections into a new one
+
+This variant does not modify any of the collections, but creates a new one that
+contains all styles.
+
+```php
+use AppUtils;
+
+$fontStyles = StyleCollection::create()
+    ->style('font-family', 'Arial')
+    ->style('font-size', '1.1em');
+
+$sizeStyles = StyleCollection::create()
+    ->style('width', '50%')
+    ->style('height', '50%');
+
+// Accepts an arbitrary amount of collections
+$newCollection = StyleCollection::merge(
+    $fontStyles, 
+    $sizeStyles
+);
+```
+
+> Note: The order of the collections is important. Existing styles are
+> overwritten by each collection in the order they are specified.
+
 ### Switching to style sheet mode
 
 In style sheet mode, the styles are rendered for usage in CSS selectors,
