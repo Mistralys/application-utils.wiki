@@ -31,7 +31,26 @@ $collection = StyleCollection::create();
 
 ### Working with NumberInfo
 
-### !important flags
+Style values can be added using an existing `NumberInfo` instance, or by parsing a numeric value.
+
+```php
+use AppUtils;
+
+$width = parseNumber('500px');
+
+StyleCollection::create()
+    ->styleNumber('width', $width)
+    ->styleParseNumber('line-height', 12)
+    ->display()
+```
+
+Output:
+
+```css
+width:500px;line-height:12px
+```
+
+### `!important` flags
 
 If a style value has an `!important` flag, it will be preserved. The flag can also be added using the third parameter of the style methods, to allow the use of non-string values:
 
@@ -44,14 +63,14 @@ StyleCollection::create()
     ->display();
 ```
 
-Will output:
+Output:
 
 ```css
 display:block !important;font-size:1.1em !important
 ```
 
 > Note: If a value already contains an `!important` flag, setting the 
-> important parameter to true will not cause a duplicate flag.
+> important parameter to true will not cause the flag to be duplicated.
 
 ## Setting options
 
