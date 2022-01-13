@@ -230,6 +230,60 @@ Output:
 
 ## Setting options
 
+A number of options can be set to customize how the styles are rendered, as well
+as the behavior of some aspects of the collections.
 
+The options live in a dedicated options instance, which can be fetched with `getOptions()`.
 
+```php
+use AppUtils;
 
+$collection = StyleCollection::create();
+
+$options = $collection->getOptions();
+```
+
+### Sorting
+
+By default, styles are sorted by key. This can be turned off:
+
+```php
+$options->enableSorting(false);
+```
+
+### Indentation
+
+```php
+$options->setIndentLevel(1);
+$options->setIndentChar('  '); // 2 spaces
+```
+
+> Setting an indent level above 0 automatically enables newlines as well,
+> since the option makes no sense otherwise.
+
+### Spaces before values
+
+By default, values are added directly after the hyphen, e.g. `display:block`. 
+A space can be enabled, so this changes to `display: block`.
+
+```php
+$options->enableSpaceBeforeValue();
+```
+
+### Trailing semicolon
+
+By default, no semicolon is added after the last style. e.g. `display:block`. 
+This enables it, so it becomes `display:block;`.
+
+```php
+$options->enableTrailingSemicolon();
+```
+
+### Newlines
+
+By default, styles are rendered in inline mode, in a single line. Newlines
+can be enabled like this:
+
+```php
+$options->enableNewline();
+```
