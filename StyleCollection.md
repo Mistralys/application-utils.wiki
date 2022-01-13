@@ -22,7 +22,7 @@ display:block;width:100%
 ### General rules
 
 * **Style sorting**: By default, styles are sorted alphabetically by name. This 
-  can be turned off in the options, see "Setting options".
+  can be turned off in the options, see [Setting options](#setting-options).
 * **Stripping empty values**: Styles with an empty value are ignored. Considered 
   empty are empty strings, as well as `NULL`.
 * **Replacing styles**: Setting an existing style again will overwrite any existing
