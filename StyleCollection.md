@@ -33,7 +33,7 @@ $collection = StyleCollection::create();
 
 ### !important flags
 
-If a style value has an `!important` flag, it will be preserved. The flag can also be added using the third parameter of the style methods:
+If a style value has an `!important` flag, it will be preserved. The flag can also be added using the third parameter of the style methods, to allow the use of non-string values:
 
 ```php
 use AppUtils;
