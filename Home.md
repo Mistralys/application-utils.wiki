@@ -17,6 +17,7 @@
 * [PathsReducer](https://github.com/Mistralys/application-utils/wiki/PathsReducer) Reduce a list of absolute paths to a common root. 
 * [Request](https://github.com/Mistralys/application-utils/wiki/Request) Validate, filter and access request variables.
 * [StringBuilder](https://github.com/Mistralys/application-utils/wiki/StringBuilder) Easily concatenate strings, with formatting helpers, in a chainable interface.
+* [StyleCollection](https://github.com/Mistralys/application-utils/wiki/StyleCollection) Easily handle CSS styles for use in HTML tags and more.
 * [ThrowableInfo](https://github.com/Mistralys/application-utils/wiki/ThrowableInfo) Exception analysis tool for debugging, and persisting them to storage.
 * [URLFinder](https://github.com/Mistralys/application-utils/wiki/URLFinder) Detect URLs and Email addresses in strings.
 * [URLInfo](https://github.com/Mistralys/application-utils/wiki/URLInfo) An object oriented `parse_url` with fixes for a number of pitfalls.
