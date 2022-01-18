@@ -1,8 +1,5 @@
 This utility class is used to hold information on an RGB based color, with optional alpha channel.
 
-* auto-gen TOC:
-{:toc}
-
 ## Usage
 
 ### Supported color value ranges
