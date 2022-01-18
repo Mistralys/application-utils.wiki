@@ -2,11 +2,12 @@ This utility class is used to hold information on an RGB based color, with optio
 
 ## Usage
 
-### Color value ranges
+### Supported color value ranges
 
-- Integer: 0-255
-- Float: 0-1
-- Percent: 0-100
+- 8-Bit integer: 0-255 (Standard color values)
+- 7-Bit integer: 0-127 (PHP GD alpha channel)
+- Float: 0-1 (CSS opacity)
+- Percent: 0-100 (General purpose)
 
 ### Color components
 
