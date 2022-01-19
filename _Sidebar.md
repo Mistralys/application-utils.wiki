@@ -4,4 +4,4 @@ Have a look at the overview for a list of [all helper classes](https://github.co
 
 **Table of contents**
 
-Find the current page in the collapsible "Pages" list above, and expand it, to view a table of contents of the page.
+Find the current page in the collapsible "Pages" list above, and expand the page, to view a table of contents.
