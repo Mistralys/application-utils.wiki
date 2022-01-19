@@ -16,6 +16,7 @@
 * [OutputBuffering](https://github.com/Mistralys/application-utils/wiki/OutputBuffering) Wrapper for output buffering with exception error handling.
 * [PathsReducer](https://github.com/Mistralys/application-utils/wiki/PathsReducer) Reduce a list of absolute paths to a common root. 
 * [Request](https://github.com/Mistralys/application-utils/wiki/Request) Validate, filter and access request variables.
+* [RGBAColor](https://github.com/Mistralys/application-utils/wiki/RGBAColor) Handle RGB color values with optional alpha channel, and conversions.
 * [StringBuilder](https://github.com/Mistralys/application-utils/wiki/StringBuilder) Easily concatenate strings, with formatting helpers, in a chainable interface.
 * [StyleCollection](https://github.com/Mistralys/application-utils/wiki/StyleCollection) Easily handle CSS styles for use in HTML tags and more.
 * [ThrowableInfo](https://github.com/Mistralys/application-utils/wiki/ThrowableInfo) Exception analysis tool for debugging, and persisting them to storage.
