@@ -19,10 +19,39 @@ This utility class is used to hold information on an RGB based color, with optio
 
 ## Usage examples
 
+### Creating from different formats
+
+#### From a HEX string
+
 ```php
 use AppUtils;
 
-$color = new RGBColor
+$red = ColorFactory::createFromHEX('CC0000');
+
+// Shorthand syntax
+$gray = ColorFactory::createFromHEX('CCC');
+
+// With opacity
+$overlay = ColorFactory::createFromHEX('00000066');
+```
+
+#### From individual channels
+
+Each color is specified using a color channel instance, giving the most flexibility
+in the type of value per channel.
+
+In the following example, every color uses a different value:
+
+```php
+use AppUtils;
+use AppUtils\RGBAColor\ColorChannel;
+
+$white = ColorFactory::create(
+    ColorChannel::eightBit(255),
+    ColorChannel::sevenBit(127),
+    ColorChannel::percent(100),
+    ColorChannel::decimal(1)
+);
 ```
 
 ### Comparing colors
