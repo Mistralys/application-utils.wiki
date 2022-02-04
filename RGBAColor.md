@@ -24,7 +24,7 @@ This utility class is used to hold information on an RGB based color, with optio
 #### From a HEX string
 
 ```php
-use AppUtils;
+use AppUtils\RGBAColor\ColorFactory;
 
 $red = ColorFactory::createFromHEX('CC0000');
 
@@ -43,7 +43,7 @@ in the type of value per channel.
 In the following example, every color uses a different value:
 
 ```php
-use AppUtils;
+use AppUtils\RGBAColor\ColorFactory;
 use AppUtils\RGBAColor\ColorChannel;
 
 $white = ColorFactory::create(
