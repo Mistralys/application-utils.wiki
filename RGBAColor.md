@@ -39,8 +39,16 @@ $colorB = ColorFactory::createFromHEX('CCC');
 
 if($colorA->matches($colorB))
 {
-    echo 'Colors match';
+    echo 'Colors match.';
 }
+else
+{
+    echo 'Colors do not match.';
+}
+```
+Output:
+```
+Colors match.
 ```
 
 #### With opacity
@@ -55,8 +63,17 @@ $colorB = ColorFactory::createFromHEX('CCCCCCEE');
 
 if($colorA->matchesAlpha($colorB))
 {
-    echo 'Colors match';
+    echo 'Colors match.';
+}
+else
+{
+    echo 'Colors do not match.';
 }
 ```
+Output:
+```
+Colors do not match.
+```
+
 
 
