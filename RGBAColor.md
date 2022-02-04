@@ -29,7 +29,7 @@ $color = new RGBColor
 
 #### Ignoring the opacity
 
-The `match()` method compares two colors, ignoring the opacity.
+The `match()` method compares two colors, ignoring the opacity. Two colors that have the same RGB values but different opacity values will be considered the same.
 
 ```php
 use AppUtils;
@@ -53,7 +53,7 @@ Colors match.
 
 #### With opacity
 
-The `matchAlpha()` method compares two colors, including their opacity.
+The `matchAlpha()` method compares two colors, including their opacity. To match, colors must both have the same RGB values and opacity value.
 
 ```php
 use AppUtils;
