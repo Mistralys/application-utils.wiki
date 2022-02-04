@@ -4,9 +4,13 @@ This utility class is used to hold information on an RGB based color, with optio
 
 ### Supported color value ranges
 
+To easily work with the many possible color value ranges, each color
+can be specified using a special `ColorChannel` class, which allows
+specifying the color value the way you prefer:
+
 - 8-Bit integer: `0`-`255` (Standard color values)
 - 7-Bit integer: `0`-`127` (PHP GD style alpha channel)
-- Float: `0.00`-`1.00` (CSS opacity)
+- Decimal: `0.00`-`1.00` (CSS opacity, for example)
 - Percent: `0`-`100` (General purpose)
 
 ### Color components
@@ -15,13 +19,13 @@ This utility class is used to hold information on an RGB based color, with optio
 - Green
 - Blue
 - Opacity
-- Transparency (inverted opacity)
+- Transparency (Inverted opacity)
 
 ## Usage examples
 
 ### Creating from different formats
 
-#### From a HEX string
+#### From a hexadecimal string
 
 ```php
 use AppUtils\RGBAColor\ColorFactory;
@@ -34,6 +38,43 @@ $gray = ColorFactory::createFromHEX('CCC');
 // With opacity
 $overlay = ColorFactory::createFromHEX('00000066');
 ```
+
+#### From 8-Bit values
+
+```php
+use AppUtils\RGBAColor\ColorFactory;
+
+$white = ColorFactory::create8Bit(255, 255, 255, 255);
+```
+
+#### From GD-compatible values
+
+PHP's GD library uses 8-Bit values for the color channels, and 7-Bit for the opacity.
+
+```php
+use AppUtils\RGBAColor\ColorFactory;
+
+$white = ColorFactory::createGD(255, 255, 255, 127);
+```
+
+#### From percentages
+
+```php
+use AppUtils\RGBAColor\ColorFactory;
+
+$white = ColorFactory::createPercent(100, 100, 100, 100);
+```
+
+#### From CSS-compatible values
+
+In style sheets, the color channels are 8-Bit values, and the opacity is a decimal from 0-1.
+
+```php
+use AppUtils\RGBAColor\ColorFactory;
+
+$white = ColorFactory::createCSS(255, 255, 255, 1);
+```
+
 
 #### From individual channels
 
