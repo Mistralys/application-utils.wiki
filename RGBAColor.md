@@ -46,6 +46,22 @@ use AppUtils\RGBAColor\ColorFactory;
 
 $white = ColorFactory::create8Bit(255, 255, 255, 255);
 ```
+#### From an array of 8-Bit values
+
+```php
+use AppUtils\RGBAColor\ColorFactory;
+
+// Indexed array
+$white = ColorFactory::createPercent(array(100, 100, 100, 100));
+
+// Associative array
+$white = ColorFactory::createPercent(array(
+    'red' => 100, 
+    'green' => 100, 
+    'blue' => 100, 
+    'alpha' => 100
+));
+```
 
 #### From GD-compatible values
 
@@ -75,7 +91,6 @@ use AppUtils\RGBAColor\ColorFactory;
 $white = ColorFactory::createCSS(255, 255, 255, 1);
 ```
 
-
 #### From individual channels
 
 Each color is specified using a color channel instance, giving the most flexibility
@@ -94,6 +109,17 @@ $white = ColorFactory::create(
     ColorChannel::decimal(1)
 );
 ```
+
+#### Automatic value detection
+
+While it is not possible to automatically detect the type from 
+numeric color values, some other formats can be used:
+
+- An empty or NULL value
+- A HEX color string
+- An 8-Bit color array
+- An existing `RGBAColor` instance
+- A preset name
 
 ### Comparing colors
 
