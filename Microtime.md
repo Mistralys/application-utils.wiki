@@ -66,7 +66,7 @@ The `DateFormatChars` class contains constants for all available date formatting
 The constant names include suffixes to qualify the kind of numeric value returned:
 
 * `_LZ` with leading zeros
-* `_ZB` zewro-based number
+* `_ZB` zero-based number
 
 Some formats can combine both, for example: `DateFormatChars::TIME_24_ZB_LZ`. This is the 24-based hour, zero-based, with leading zeros.
 
