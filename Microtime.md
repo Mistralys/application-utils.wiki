@@ -73,7 +73,7 @@ Some formats can combine both, for example: `DateFormatChars::TIME_24_ZB_LZ`. Th
 Examples:
 
 ```php
-use AppUtils\Microtime;
+use AppUtils;
 use AppUtils\Microtime\DateFormatChars;
 
 $micro = Microtime::createNow();
