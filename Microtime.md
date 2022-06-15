@@ -74,6 +74,7 @@ Examples:
 
 ```php
 use AppUtils\Microtime;
+use AppUtils\Microtime\DateFormatChars;
 
 $micro = Microtime::createNow();
 
