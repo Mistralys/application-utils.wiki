@@ -58,3 +58,25 @@ use AppUtils;
 $first = Microtime::createNow();
 $copy = Microtime::fromMicrotime($first);
 ```
+
+## Date format character constants
+
+The `DateFormatChars` class contains constants for all available date formatting characters, as listed in the [offical DateTime documentation](https://www.php.net/manual/en/datetime.format.php). They are named to easily find the needed format, and include complete documentation for each.
+
+The constant names include suffixes to qualify the kind of numeric value returned:
+
+* `_LZ` with leading zeros
+* `_ZB` zewro-based number
+
+Some formats can combine both, for example: `DateFormatChars::TIME_24_ZB_LZ`. This is the 24-based hour, zero-based, with leading zeros.
+
+Examples:
+
+```php
+use AppUtils\Microtime;
+
+$micro = Microtime::createNow();
+
+$month = $micro->format(DateFormatChars::MONTH_NAME_LONG);
+$hour = $micro->format(DateFormatChars::TIME_12_LZ);
+```
