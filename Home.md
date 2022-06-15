@@ -9,6 +9,7 @@
 * [FileHelper](https://github.com/Mistralys/application-utils/wiki/FileHelper) File system utility methods and file finder.
 * [HTMLTag](https://github.com/Mistralys/application-utils/wiki/HTMLTag) Object-Oriented HTML tag generator.
 * [IniHelper](https://github.com/Mistralys/application-utils/wiki/IniHelper) INI file reader and editor.
+* [Microtime](https://github.com/Mistralys/application-utils/wiki/Microtime) DateTime with native support for micro- and milliseconds.
 * [NamedClosure](https://github.com/Mistralys/application-utils/wiki/NamedClosure) Wrapper for closures with the possibility to add a description.
 * [NumberInfo](https://github.com/Mistralys/application-utils/wiki/NumberInfo) Access and modify numbers with or without units.
 * [OperationResult](https://github.com/Mistralys/application-utils/wiki/OperationResult) Drop-in class to store the status of the result of any operation.
