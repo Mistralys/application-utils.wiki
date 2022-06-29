@@ -78,7 +78,9 @@ ClassHelper::requireClassInstanceOf(
 );
 ```
 
-### Method refactoring trick
+## Refactoring
+
+### Method name refactoring
 
 Imagine having to reference an object method using a string: When renaming the method in the target class, the IDE will not know that this string must be updated too. Instead of using the method name without context, consider doing this:
 
@@ -96,7 +98,7 @@ It can be further reduced to this:
 $methodName = array(ExampleClass::class, 'TargetMethodName')[1];
 ```
 
-### Composer class loader
+## Composer class loader
 
 In a Composer project, the method `getClassLoader()` will return an instance of Composer's `ClassLoader` class, for advanced functionality.
  
