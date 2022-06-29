@@ -5,6 +5,7 @@
 * [BaseException](https://github.com/Mistralys/application-utils/wiki/BaseException) Exception class with extended functionality.
 * [BoolValue](https://github.com/Mistralys/application-utils/wiki/BoolValue) Object oriented boolean values with one-way "sticky" values.
 * [Classable](https://github.com/Mistralys/application-utils/wiki/Classable) Trait for elements that can have classes, like HTML elements.
+* [ClassHelper](https://github.com/Mistralys/application-utils/wiki/ClassHelper) Dynamic class loading tools, refactoring and static analysis-friendly.
 * [ConvertHelper](https://github.com/Mistralys/application-utils/wiki/ConvertHelper) Converting dates, strings, transliterating and more.
 * [FileHelper](https://github.com/Mistralys/application-utils/wiki/FileHelper) File system utility methods and file finder.
 * [HTMLTag](https://github.com/Mistralys/application-utils/wiki/HTMLTag) Object-Oriented HTML tag generator.
