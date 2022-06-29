@@ -52,6 +52,8 @@ use AppUtils;
 $class = resolveClassName('Example\Namespace\ClassName');
 ```
 
+#### Vendor and project names
+
 With namespaces, it is customary to add the vendor name, which was not always the case with the prefix style. In this case, the method allows setting the vendor namespace prefix:
 
 ```
@@ -64,6 +66,16 @@ $class = ClassHelper::resolveClassName('Example_Namespace_ClassName', 'VendorNam
 ```
 
 ## Checking classes
+
+### Method `requireClassExists()`
+
+ This simply checks if the target class exists, and throws an exception if it does not.
+
+```php
+use AppUtils;
+
+ClassHelper::requireClassExists('Example\Namespace\ClassName');
+```
 
 ### Method `requireClassInstanceOf()`
 
