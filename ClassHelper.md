@@ -9,6 +9,8 @@ When building class names dynamically, refactoring becomes difficult, and return
 This method can be passed an object instance and the expected class name, and will throw an exception if the object is not an instance of this class. The return value is documented as returning an instance of that class for static analysis tools like [PHPStan][]. 
 
 ```php
+use AppUtils;
+
 function getInstance() : ExpectedClassName
 {
     // This is where the class name would be pieced together dynamically. 
@@ -22,6 +24,49 @@ function getInstance() : ExpectedClassName
 ```
 
 > It is also designed to write more concise code, which is easy to read.
+
+### Method `resolveClassName()`
+
+This method is made specifically to work with legacy projects that mix class prefixes with namespaces, so for example:
+
+```
+Prefixes:   Example_Namespace_ClassName 
+Namespaces: Example\Namespace\ClassName
+```
+
+Assuming the namespaces follow the same naming scheme, the method `resolveClassName()` will detect the actual class name being used, between the namespace or prefix style.
+
+```php
+use AppUtils;
+
+$class =  resolveClassName('Example_Namespace_ClassName');
+```
+
+With namespaces, it is customary to add the vendor name, which was not always the case with the prefix style. In this case, the method allows setting the vendor namespace prefix:
+
+```
+Prefixes:   Example_Namespace_ClassName
+Namespaces: VendorName\ProjectName\Example\Namespace\ClassName;
+```
+
+```php
+$class = ClassHelper::resolveClassName('Example_Namespace_ClassName', 'VendorName\ProjectName');
+```
+
+## Checking classes
+
+### Method `requireClassInstanceOf()`
+
+This simply checks if the specified class name extends or implements the target class or interface.
+
+```php
+use AppUtils;
+
+ClassHelper::requireClassInstanceOf(
+    TargetClass::class,
+    ExpectedInterface::class
+);
+```
 
 ### Method refactoring trick
 
