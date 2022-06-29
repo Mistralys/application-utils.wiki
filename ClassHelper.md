@@ -42,6 +42,16 @@ use AppUtils;
 $class =  resolveClassName('Example_Namespace_ClassName');
 ```
 
+This will return either `Example_Namespace_ClassName` or `Example\Namespace\ClassName`, depending on which is found, or `NULL` if none exist. 
+
+For compatibility with namespaces, this can be used interchangeably:
+
+```php
+use AppUtils;
+
+$class = resolveClassName('Example\Namespace\ClassName');
+```
+
 With namespaces, it is customary to add the vendor name, which was not always the case with the prefix style. In this case, the method allows setting the vendor namespace prefix:
 
 ```
