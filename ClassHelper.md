@@ -11,6 +11,7 @@ This method can be passed an object instance and the expected class name, and wi
 ```php
 function getInstance() : ExpectedClassName
 {
+    // This is where the class name would be pieced together dynamically. 
     $class = 'Example\Dynamically\Built\ClassName';
 
     return ClassHelper::requireObjectInstanceOf(
