@@ -44,7 +44,7 @@ $class =  resolveClassName('Example_Namespace_ClassName');
 
 This will return either `Example_Namespace_ClassName` or `Example\Namespace\ClassName`, depending on which is found, or `NULL` if none exist. 
 
-For compatibility with namespaces, this can be used interchangeably:
+For compatibility with namespaces, this can be used interchangeably, even if the target class uses name prefixes:
 
 ```php
 use AppUtils;
