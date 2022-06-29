@@ -62,6 +62,8 @@ Namespaces: VendorName\ProjectName\Example\Namespace\ClassName;
 ```
 
 ```php
+use AppUtils;
+
 $class = ClassHelper::resolveClassName('Example_Namespace_ClassName', 'VendorName\ProjectName');
 ```
 
