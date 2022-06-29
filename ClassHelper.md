@@ -34,6 +34,12 @@ $reference = array(ExampleClass::class, 'TargetMethodName');
 $methodName = $reference[1];
 ```  
 
+It can be further reduced to this:
+
+```php
+$methodName = array(ExampleClass::class, 'TargetMethodName')[1];
+```
+
 ### Composer class loader
 
 In a Composer project, the method `getClassLoader()` will return an instance of Composer's `ClassLoader` class, for advanced functionality.
