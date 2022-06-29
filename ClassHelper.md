@@ -65,6 +65,8 @@ Namespaces: VendorName\ProjectName\Example\Namespace\ClassName;
 $class = ClassHelper::resolveClassName('Example_Namespace_ClassName', 'VendorName\ProjectName');
 ```
 
+> It is recommended to use a constant for the vendor and project string, as it is not easily refactorable - this way, it stays easy to change when needed.
+
 ## Checking classes
 
 ### Method `requireClassExists()`
