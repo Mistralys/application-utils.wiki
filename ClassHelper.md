@@ -4,7 +4,7 @@ This helper class is designed to be static analysis and refactoring-friendly whe
 
 When building class names dynamically, refactoring becomes difficult, and returning a specific class instance means you have to do a lot of `instanceof` calls, throwing exceptions if the object is not what you expected. The class has two methods for this:
 
-### `requireObjectInstanceOf`
+### Method `requireObjectInstanceOf()`
 
 This method can be passed an object instance and the expected class name, and will throw an exception if the object is not an instance of this class. The return value is documented as returning an instance of that class for static analysis tools like [PHPStan][]. 
 
@@ -22,7 +22,17 @@ function getInstance() : ExpectedClassName
 
 > It is also designed to write more concise code, which is easy to read.
 
-### 
+### Method refactoring trick
+
+Imagine having to reference an object method using a string: When renaming the method in the target class, the IDE will not know that this string must be updated too. Instead of using the method name without context, consider doing this:
+
+```php
+// The IDE will recognise this as a callback, and will rename the method name automatically
+$reference = array(ExampleClass::class, 'TargetMethodName');
+
+// Store the method name
+$methodName = $reference[1];
+```  
 
 ### Composer class loader
 
