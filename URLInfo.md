@@ -123,7 +123,7 @@ When working with URLs that contain single host names, they cannot be reliably r
 
 For example:
 
-```
+```php
 use function AppUtils\parseURL;
 
 parseURL('hostname')->isValid(); // FALSE
@@ -131,7 +131,7 @@ parseURL('hostname')->isValid(); // FALSE
 
 To allow such hosts to be recognized, they must be added to the known hosts list:
 
-```
+```php
 use function AppUtils\parseURL;
 use AppUtils\URLInfo\URLHosts;
 
@@ -141,3 +141,19 @@ parseURL('hostname')->isValid(); // TRUE
 ```
 
 > NOTE: The special host name `localhost` is available natively.
+
+## Adding URI schemes to recognize
+
+A number of URI schemes are included by default (like `http`, `https`, `mailto`, etc.), 
+but custom or rarely used schemes will be considered invalid. Missing schemes can easily
+be added in the global list:
+
+```php
+use AppUtils\URLInfo\URISchemes;
+
+URISchemes::addScheme('custom://');
+```  
+
+> To account for different scheme notations, they must be specified with the colon and
+> slashes, if applicable. `mailto:` and `tel:` for example, do not need the slashes.
+
