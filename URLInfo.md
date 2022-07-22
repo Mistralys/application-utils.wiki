@@ -127,7 +127,7 @@ use AppUtils\URLInfo\URLHosts;
 
 parseURL('hostname')->isValid(); // FALSE
 
-URLHosts:addHost('hostname);
+URLHosts:addHost('hostname');
 
 parseURL('hostname')->isValid(); // TRUE
 ```
