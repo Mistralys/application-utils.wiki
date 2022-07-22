@@ -119,21 +119,13 @@ https://mistralys.eu?bar=foo&message=Bye
 
 ## Adding hosts to recognize
 
-When working with URLs that contain single host names, they cannot be reliably recognized.
-
-For example:
-
-```php
-use function AppUtils\parseURL;
-
-parseURL('hostname')->isValid(); // FALSE
-``` 
-
-To allow such hosts to be recognized, they must be added to the known hosts list:
+When working with URLs that contain single host names, they cannot be reliably recognized. To allow such hosts to be recognized, they must be added to the known hosts list:
 
 ```php
 use function AppUtils\parseURL;
 use AppUtils\URLInfo\URLHosts;
+
+parseURL('hostname')->isValid(); // FALSE
 
 URLHosts:addHost('hostname);
 
@@ -150,8 +142,13 @@ be added in the global list:
 
 ```php
 use AppUtils\URLInfo\URISchemes;
+use function AppUtils\parseURL;
+
+parseURL('custom://mistralys.eu')->isValid() // FALSE;
 
 URISchemes::addScheme('custom://');
+
+parseURL('custom://mistralys.eu')->isValid() // TRUE;
 ```  
 
 > To account for different scheme notations, they must be specified with the colon and
