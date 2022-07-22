@@ -116,3 +116,28 @@ Output:
 ```html
 https://mistralys.eu?bar=foo&message=Bye
 ```
+
+## Adding hosts to recognize
+
+When working with URLs that contain single host names, they cannot be reliably recognized.
+
+For example:
+
+```
+use function AppUtils\parseURL;
+
+parseURL('hostname')->isValid(); // FALSE
+``` 
+
+To allow such hosts to be recognized, they must be added to the known hosts list:
+
+```
+use function AppUtils\parseURL;
+use AppUtils\URLInfo\URLHosts;
+
+URLHosts:addHost('hostname);
+
+parseURL('hostname')->isValid(); // TRUE
+```
+
+> NOTE: The special host name `localhost` is available natively.
