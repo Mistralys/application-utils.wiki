@@ -134,8 +134,33 @@ array(
 Because there can be many time zone names within the same time 
 offset, the detected name will possibly not be the expected one.
 For example, the time offset `+02:00` matches `Europe/Paris`,
-`Europe/Berlin`, `Europe/Helsinki` and more. 
+`Europe/Berlin`, `Europe/Helsinki` and more. For some reason,
+`+02:00` will return `Europe/Helsinki` per default.
 
-This is normal, and cannot be changed. It is not that important,
+This is normal though, and cannot be changed. It is not that important,
 either: the time offset itself is the most relevant for the date.
 
+### Reliable names
+
+It is possible to work with reliable, persistent time zone names
+using the Microtime classes. The `NamedTimeZoneInfo` class exists
+specifically for this use case.
+
+An instance of a named time zone can be created like this:
+
+```php
+use AppUtils\Microtime\TimeZones\TimeZoneInfo;
+
+$zone = TimeZoneInfo::createFromName('Europe/Paris');
+
+// Outputs "+02:00"
+echo $zone->toOffsetString();
+
+// Outputs "Europe/Paris"
+echo $zone->getName();
+```
+
+Such an instance will always retain the name it was created with.
+It is not possible to persist this information in a date string,
+however, as the ISO8601 format does not allow using the time zone
+name instead of the time offset.
