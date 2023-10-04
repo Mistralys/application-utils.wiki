@@ -81,3 +81,61 @@ $micro = Microtime::createNow();
 $month = $micro->format(DateFormatChars::MONTH_NAME_LONG);
 $hour = $micro->format(DateFormatChars::TIME_12_LZ);
 ```
+
+## Time Zone handling
+
+### Using `T` in dates
+
+In general, Microtime will behave exactly like PHP's vanilla `DateTime` class.
+The compatibility with ISO8601 formatted dates triggers an additional time zone 
+handling layer. This is done automatically if the date contains the `T` character. 
+
+Example ISO8601 date strings:
+
+```
+2023-10-01T11:45:00.001863219 (UTC)
+2023-10-01T11:45:00.001863219Z (UTC)
+2023-10-01T11:45:00.001863219+02:00 (e.g. Europe/Paris)
+```
+
+### Time Zone information
+
+In addition to the existing method `DateTime::getTimezone()`, Microtime offers
+the `getTimezoneInfo()` method. This has a few more useful features to access
+the time zone's offset values.
+
+This example will print all the available time zone information:
+
+```php
+use AppUtils\Microtime;
+
+$microtime = new Microtime('2023-10-01T11:45:00.001863219+02:00');
+$info = $microtime->getTimezoneInfo();
+
+print_r($info->toArray());
+```
+
+Output:
+
+```
+array(
+   [name] => Europe/Helsinki
+   [value] => 7200
+   [hours] => 2
+   [minutes] => 0
+   [seconds] => 7200
+   [sign] => +
+   [negative] => 
+)
+```
+
+### Time Zone names
+
+Because there can be many time zone names within the same time 
+offset, the detected name will possibly not be the expected one.
+For example, the time offset `+02:00` matches `Europe/Paris`,
+`Europe/Berlin`, `Europe/Helsinki` and more. 
+
+This is normal, and cannot be changed. It is not that important,
+either: the time offset itself is the most relevant for the date.
+
