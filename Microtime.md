@@ -1,8 +1,19 @@
-`Microtime` is an extension of the regular `DateTime` class, which adds microseconds support. It also adds a number of utility methods that the vanilla class lacks.
+`Microtime` is an extension of the regular `DateTime` class, which adds nanoseconds support. It also adds a number of utility methods that the vanilla class lacks.
+
+## Nanosecond conversion
+
+In general, Microtime will behave exactly like PHP's vanilla `DateTime` class.
+If a date contains nanoseconds however, this value is reduced to milliseconds 
+to avoid date parsing errors. Internally, the original `DateTime` implementation 
+is used to parse date strings.
+
+The nanoseconds are still available using the `getNanoseconds()` method.
 
 ## Usage
 
-The `Microtime` class is meant as a drop-in replacement of the `DateTime` class, and since it extends the former, will work even in `instanceof DateTime` calls.
+The `Microtime` class is meant as a drop-in replacement of the `DateTime` 
+class, and since it extends the former, will work even in `instanceof DateTime` 
+calls.
 
 To create a new instance, there are some handy factory methods:
 
@@ -29,13 +40,16 @@ that the constructor uses.
 
 ### From a date string
 
-Date strings are parsed just like `DateTime` does. To profit from the microseconds,
+Date strings are parsed just like `DateTime` does. To profit from the nanoseconds,
 specify them like this for example:
 
 ```php
 use AppUtils;
 
-$date = Microtime::createFromString('2021-10-22 19:08:22.111111');
+$date = Microtime::createFromString('2021-10-22 19:08:22.333666777');
+
+// Outputs "777"
+echo $date->getNanoseconds();
 ```
 
 ### From an existing `DateTime` instance
@@ -50,13 +64,14 @@ $micro = Microtime::createFromDate($vanilla);
 ### From an existing `Microtime` instance
 
 This will create a copy of an existing Microtime instance, which
-inherits the exact time as well as the time zone.
+inherits the exact time as well as the time zone. Functionally it
+is the same as cloning the instance.
 
 ```php
 use AppUtils;
 
 $first = Microtime::createNow();
-$copy = Microtime::fromMicrotime($first);
+$copy = Microtime::fromDate($first);
 ```
 
 ## Date format character constants
@@ -87,10 +102,8 @@ $hour = $micro->format(DateFormatChars::TIME_12_LZ);
 ### Using `T` in dates
 
 In general, Microtime will behave exactly like PHP's vanilla `DateTime` class.
-The compatibility with ISO8601 formatted dates triggers an additional time zone 
-handling layer. This is done automatically if the date contains the `T` character. 
-
-Example ISO8601 date strings:
+If a date contains nanoseconds, this value is reduced to milliseconds to avoid
+date parsing errors.
 
 ```
 2023-10-01T11:45:00.001863219 (UTC)
@@ -100,9 +113,10 @@ Example ISO8601 date strings:
 
 ### Time Zone information
 
-In addition to the existing method `DateTime::getTimezone()`, Microtime offers
-the `getTimezoneInfo()` method. This has a few more useful features to access
-the time zone's offset values.
+The existing `DateTime` time zone handling is very complete, and no
+changes have been made to it. A `TimeZoneInfo` utility class is
+available however, which intends to make working with time zones a 
+little easier.
 
 This example will print all the available time zone information:
 
