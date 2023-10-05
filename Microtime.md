@@ -1,10 +1,10 @@
-`Microtime` is an extension of the regular `DateTime` class, which adds nanoseconds support. It also adds a number of utility methods that the vanilla class lacks.
+`Microtime` is an extension of the regular `DateTime` class, which adds support for dates that contain nanoseconds. It also adds a number of utility methods that the vanilla class lacks.
 
 ## Nanosecond conversion
 
 In general, Microtime will behave exactly like PHP's vanilla `DateTime` class.
 If a date contains nanoseconds however, this value is reduced to milliseconds 
-to avoid date parsing errors. Internally, the original `DateTime` implementation 
+to avoid `DateTime` parsing errors. Internally, the original `DateTime` implementation 
 is used to parse date strings.
 
 The nanoseconds are still available using the `getNanoseconds()` method.
