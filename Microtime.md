@@ -1,13 +1,19 @@
-`Microtime` is an extension of the regular `DateTime` class, which adds support for dates that contain nanoseconds. It also adds a number of utility methods that the vanilla class lacks.
+`Microtime` is an extension of the regular `DateTime` class, to add support 
+for dates that contain nanoseconds. It also adds a number of utility methods 
+that the vanilla class lacks.
 
 ## Nanosecond conversion
 
 In general, Microtime will behave exactly like PHP's vanilla `DateTime` class.
 If a date contains nanoseconds however, this value is reduced to milliseconds 
-to avoid `DateTime` parsing errors. Internally, the original `DateTime` implementation 
-is used to parse date strings.
+to avoid `DateTime` parsing errors. Internally, the original `DateTime` 
+continues to be used to parse date strings.
 
-The nanoseconds are still available using the `getNanoseconds()` method.
+The nanoseconds can be retrieved using the `getNanoseconds()` method.
+
+> NOTE: Nanoseconds aren't available in PHP as of PHP8.2. The support for
+> them was implemented to be able to parse dates that come from systems
+> that do support them, such as Java.
 
 ## Usage
 
@@ -17,7 +23,7 @@ calls.
 
 To create a new instance, there are some handy factory methods:
 
-### From the current time
+### Create from the current time
 
 This creates a microtime instance for the current time at execution.
 It allows specifying a time zone, and defaults to the global default
@@ -38,21 +44,22 @@ $micro = new Microtime();
 However, it has better performance, as it bypasses a number of checks
 that the constructor uses.
 
-### From a date string
+### Create from a date string
 
-Date strings are parsed just like `DateTime` does. To profit from the nanoseconds,
-specify them like this for example:
+Date strings are interpreted natively by `DateTime`. To access the
+nanosecond information, `Microtime` offers the `getNanoseconds()`
+method:
 
 ```php
 use AppUtils;
 
-$date = Microtime::createFromString('2021-10-22 19:08:22.333666777');
+$date = Microtime::createFromString('2021-10-22 19:08:22.333666999');
 
-// Outputs "777"
+// Outputs "999"
 echo $date->getNanoseconds();
 ```
 
-### From an existing `DateTime` instance
+### Create from a `DateTime` instance
 
 ```php
 use AppUtils;
@@ -61,31 +68,36 @@ $vanilla = new DateTime();
 $micro = Microtime::createFromDate($vanilla);
 ```
 
-### From an existing `Microtime` instance
+### Create from a `Microtime` instance
 
-This will create a copy of an existing Microtime instance, which
-inherits the exact time as well as the time zone. Functionally it
-is the same as cloning the instance.
+Calling `createFromDate()` on a `Microtime` instance creates a copy 
+of it. The copy inherits the exact time, as well as the time zone. 
+Functionally, it is the same as cloning the instance.
 
 ```php
 use AppUtils;
 
 $first = Microtime::createNow();
-$copy = Microtime::fromDate($first);
+$copy = Microtime::createFromDate($first);
 ```
 
-## Date format character constants
+## Formatting dates
 
-The `DateFormatChars` class contains constants for all available date formatting characters, as listed in the [offical DateTime documentation](https://www.php.net/manual/en/datetime.format.php). They are named to easily find the needed format, and include complete documentation for each.
+### Format character constants
+
+The `DateFormatChars` class contains constants for all available date formatting 
+characters, as listed in the [offical DateTime documentation](https://www.php.net/manual/en/datetime.format.php). They're named 
+to easily find the needed format, and include complete documentation for each.
 
 The constant names include suffixes to qualify the kind of numeric value returned:
 
 * `_LZ` with leading zeros
 * `_ZB` zero-based number
 
-Some formats can combine both, for example: `DateFormatChars::TIME_24_ZB_LZ`. This is the 24-based hour, zero-based, with leading zeros.
+Some formats can combine both, for example: `DateFormatChars::TIME_24_ZB_LZ`. 
+This is the 24-based hour, zero-based, with leading zeros.
 
-Examples:
+### Examples
 
 ```php
 use AppUtils;
@@ -97,33 +109,38 @@ $month = $micro->format(DateFormatChars::MONTH_NAME_LONG);
 $hour = $micro->format(DateFormatChars::TIME_12_LZ);
 ```
 
-## Time Zone handling
+### Adding nanoseconds
 
-### Using `T` in dates
+The `Microtime` class adds a custom format character to insert the date's
+nanoseconds, if any. It is available in the constant `DateFormatChars::TIME_NANOSECONDS`.
+Using the constant is the preferred way to insert it, as its syntax may 
+change in the future.
 
-In general, Microtime will behave exactly like PHP's vanilla `DateTime` class.
-If a date contains nanoseconds, this value is reduced to milliseconds to avoid
-date parsing errors.
+```php
+use AppUtils;
+use AppUtils\Microtime\DateFormatChars;
 
+$micro = Microtime::createFromString('2021-10-22 19:08:22.333666999');
+
+// Outputs "999"
+echo $micro->format(DateFormatChars::TIME_NANOSECONDS);
 ```
-2023-10-01T11:45:00.001863219 (UTC)
-2023-10-01T11:45:00.001863219Z (UTC)
-2023-10-01T11:45:00.001863219+02:00 (e.g. Europe/Paris)
-```
 
-### Time Zone information
+## Time Zone utilities
+
+### Additional information
 
 The existing `DateTime` time zone handling is very complete, and no
-changes have been made to it. A `TimeZoneInfo` utility class is
-available however, which intends to make working with time zones a 
-little easier.
+changes have been made to it. However, the `getTimezoneInfo()` method 
+returns an instance of the `TimeZoneInfo` utility class, which has 
+methods to access more detailed time zone information.
 
-This example will print all the available time zone information:
+This example prints all the available time zone information:
 
 ```php
 use AppUtils\Microtime;
 
-$microtime = new Microtime('2023-10-01T11:45:00.001863219+02:00');
+$microtime = new Microtime('2023-10-01T11:45:00.001863219 Europe/Paris');
 $info = $microtime->getTimezoneInfo();
 
 print_r($info->toArray());
@@ -133,38 +150,45 @@ Output:
 
 ```
 array(
-   [name] => Europe/Helsinki
+   [name] => Europe/Paris
+   [offset] => +02:00
    [value] => 7200
    [hours] => 2
    [minutes] => 0
    [seconds] => 7200
    [sign] => +
-   [negative] => 
+   [negative] => false 
 )
 ```
 
-### Time Zone names
+### A note on numeric offsets
 
 Because there can be many time zone names within the same time 
-offset, the detected name will possibly not be the expected one.
+offset, the name detected will possibly not be the expected one.
 For example, the time offset `+02:00` matches `Europe/Paris`,
-`Europe/Berlin`, `Europe/Helsinki` and more. For some reason,
-`+02:00` will return `Europe/Helsinki` per default.
+`Europe/Berlin`, `Europe/Helsinki` and more. 
 
-This is normal though, and cannot be changed. It is not that important,
-either: the time offset itself is the most relevant for the date.
+> NOTE: This isn't specific to Microtime, it is a general date 
+> formatting drawback.
 
-### Reliable names
+It is recommended to use time zone names / identifiers whenever
+possible, to avoid this issue.
+
+### Persistent names
 
 It is possible to work with reliable, persistent time zone names
-using the Microtime classes. The `NamedTimeZoneInfo` class exists
-specifically for this use case.
+when working with date information programmatically. 
+The `NamedTimeZoneInfo` class exists specifically for this use case.
+Instead of `getAnyName()`, it offers the `getName()` method, as
+the returned name can be guaranteed.
 
 An instance of a named time zone can be created like this:
 
 ```php
 use AppUtils\Microtime\TimeZones\TimeZoneInfo;
 
+// create() also works with an identifier, but this
+// method is more explicit in the returned type.
 $zone = TimeZoneInfo::createFromName('Europe/Paris');
 
 // Outputs "+02:00"
@@ -174,7 +198,9 @@ echo $zone->toOffsetString();
 echo $zone->getName();
 ```
 
-Such an instance will always retain the name it was created with.
-It is not possible to persist this information in a date string,
-however, as the ISO8601 format does not allow using the time zone
-name instead of the time offset.
+Such an instance will always retain the name it was created with,
+even if the `Microtime` instance is cloned. 
+
+> NOTE: It is only possible to persist the time zone name in a date 
+> string when using the identifier. With a time offset, it gets lost.
+
